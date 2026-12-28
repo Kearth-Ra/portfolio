@@ -89,11 +89,19 @@
   // Anfrage als Mail
   var form = $('[data-ask]');
   if (!form) return;
+  var alt = $('[data-ask-alt]', form), mailText = '';
+  $('[data-ask-copy]', form).addEventListener('click', function () {
+    var st = $('[data-ask-status]', form), fail = function () { st.textContent = 'Kopieren hat nicht geklappt, bitte schreiben Sie mir direkt.'; };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(mailText).then(function () { st.textContent = 'Kopiert'; }, fail);
+  });
   $$('.choice button', form).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var was = $$('.choice [aria-pressed=true]', form).map(function (b) { return b.textContent; }).join(', ') || 'noch offen';
     var body = 'Guten Tag Frau Rafai,\n\nich interessiere mich für: ' + was + '\nThema: ' + (form.thema.value || 'noch offen') + '\nZielgruppe und Umfang: ' + (form.gruppe.value || 'noch offen') + '\n\nBitte melden Sie sich für ein Erstgespräch.\n';
-    location.href = window.__lastMail = 'mailto:kerstinrafai@gmail.com?subject=' + encodeURIComponent('Anfrage: ' + (form.thema.value || was)) + '&body=' + encodeURIComponent(body);
+    mailText = body;
+    location.href = window.__lastMail = 'mailto:kerstin.rafai@outlook.com?subject=' + encodeURIComponent('Anfrage: ' + (form.thema.value || was)) + '&body=' + encodeURIComponent(body);
+    alt.hidden = false;
   });
 })();
