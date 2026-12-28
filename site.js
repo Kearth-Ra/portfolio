@@ -42,7 +42,7 @@
     if (reel.readyState > 0) go(); else { reel.addEventListener('loadedmetadata', go, { once: true }); reel.load(); }
   }); });
 
-  // Startseite: drei Kurse im Wechsel, die Vorschau folgt dem Zeiger
+  // Startseite: Kurse im Wechsel, die Vorschau folgt dem Zeiger
   (function () {
     var box = $('[data-show]'); if (!box) return;
     var items = $$('.show-list li', box), stage = $('[data-show-stage]', box), sets = [$$('.show-pics img', box), $$('.show-phone img', box)];
