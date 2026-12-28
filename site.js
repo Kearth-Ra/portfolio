@@ -59,13 +59,38 @@
   }); });
   })();
 
+  // Kleine Übung auf der Startseite, Szene aus dem Kurs „Feedback, das ankommt“
+  (function () {
+    var box = $('[data-try]'); if (!box) return;
+    var opts = $('[data-try-opts]', box), res = $('[data-try-res]', box), btns = $$('button', opts);
+    var svg = $('svg', opts), base = $('.base', svg), on = $('.on', svg), cur = -1, timer;
+    var OUT = [
+      ['Dominant? Ich hab nur meine Punkte gemacht. Sie hätte ja was sagen können.', '„Dominant“ ist ein Urteil, und Jonas verteidigt sich sofort. Besser ist es, ihm zu beschreiben, was Sie gesehen haben.'],
+      ['Oh. Das war mir gar nicht klar. Ich wollte nur schnell meinen Punkt loswerden.', 'Sie haben beschrieben, was passiert ist, und Jonas denkt darüber nach. Jetzt können Sie mit ihm besprechen, wie er auf Lisa zugeht.'],
+      ['Okay, dann bin ich beruhigt.', 'Damit ist das Thema vom Tisch, und in der nächsten Besprechung passiert es wieder.']
+    ];
+    function y(i) { return btns[i].offsetTop + btns[i].offsetHeight / 2; }
+    function lines() {
+      base.setAttribute('d', 'M9 0V' + y(btns.length - 1) + btns.map(function (b, i) { return 'M9 ' + y(i) + 'H36'; }).join(''));
+      if (cur > -1) on.setAttribute('d', 'M9 0V' + y(cur) + 'H36');
+    }
+    lines(); window.addEventListener('resize', lines);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lines);
+    btns.forEach(function (b, i) { b.addEventListener('click', function () {
+      cur = i; btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      lines(); on.classList.remove('go'); void on.getBoundingClientRect(); on.classList.add('go');
+      clearTimeout(timer); res.classList.add('wait');
+      timer = setTimeout(function () { res.innerHTML = '<div class="try-msg"><b>Jonas</b><p>' + OUT[i][0] + '</p></div><p class="why">' + OUT[i][1] + '</p>'; res.classList.remove('wait'); }, reduce ? 0 : 550);
+    }); });
+  })();
+
   // Assistent: Kurz gefragt
   var kf = $('[data-kf]'), kfo = $('[data-kf-open]');
   var REPLY = [
-    'Das kenne ich. Dagegen helfen Entscheidungen mit Folgen statt Folien. <a href="beispielkurse.html">Probieren Sie es in einem Beispielkurs aus</a>.',
-    'Dann übernehme ich so viel, wie Sie brauchen, vom Storyboard bis zum fertigen Kurs. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.',
-    'Dafür gibt es mein Programm „Führen mit KI“. <a href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht als PDF</a>.',
-    'Damit starte ich am liebsten. Aus Ihren Folien und Unterlagen wird ein Kurs mit Fällen und Übungen. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.'
+    'Das kenne ich. In meinen Kursen treffen die Teilnehmenden deshalb selbst Entscheidungen und sehen, was daraus folgt. <a href="beispielkurse.html">Probieren Sie einen Beispielkurs aus</a>.',
+    'Dann übernehme ich so viel, wie Sie möchten, auf Wunsch auch das ganze Projekt. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.',
+    'Dafür habe ich das Programm „Führen mit KI“ entwickelt. <a href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht als PDF öffnen</a>.',
+    'Das ist ein guter Anfang. Aus Ihren Folien und Unterlagen entwickle ich einen Kurs mit Fällen und Übungen. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.'
   ];
   function openKf() { kf.hidden = false; kfo.hidden = true; }
   function closeKf() { kf.hidden = true; kfo.hidden = false; kfo.focus(); }
@@ -89,11 +114,19 @@
   // Anfrage als Mail
   var form = $('[data-ask]');
   if (!form) return;
+  var alt = $('[data-ask-alt]', form), mailText = '';
+  $('[data-ask-copy]', form).addEventListener('click', function () {
+    var st = $('[data-ask-status]', form), fail = function () { st.textContent = 'Kopieren hat nicht geklappt, bitte schreiben Sie mir direkt.'; };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(mailText).then(function () { st.textContent = 'Kopiert'; }, fail);
+  });
   $$('.choice button', form).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var was = $$('.choice [aria-pressed=true]', form).map(function (b) { return b.textContent; }).join(', ') || 'noch offen';
     var body = 'Guten Tag Frau Rafai,\n\nich interessiere mich für: ' + was + '\nThema: ' + (form.thema.value || 'noch offen') + '\nZielgruppe und Umfang: ' + (form.gruppe.value || 'noch offen') + '\n\nBitte melden Sie sich für ein Erstgespräch.\n';
-    location.href = window.__lastMail = 'mailto:kerstinrafai@gmail.com?subject=' + encodeURIComponent('Anfrage: ' + (form.thema.value || was)) + '&body=' + encodeURIComponent(body);
+    mailText = body;
+    location.href = window.__lastMail = 'mailto:kerstin.rafai@outlook.com?subject=' + encodeURIComponent('Anfrage: ' + (form.thema.value || was)) + '&body=' + encodeURIComponent(body);
+    alt.hidden = false;
   });
 })();
