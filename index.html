@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Ich entwickle E-Learnings für Ihr Unternehmen. Kerstin Rafai">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="media/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Kerstin Rafai","url":"https://kearth-ra.github.io/portfolio/","image":"https://kearth-ra.github.io/portfolio/media/vorschau.jpg?v=4","email":"kerstin.rafai@outlook.com","description":"E-Learnings und Schulungsprogramme für Führung und Personalentwicklung","areaServed":"DE","founder":{"@type":"Person","name":"Kerstin Rafai","jobTitle":"Instructional Designerin"}}
 </script>
@@ -88,69 +88,86 @@
   </div>
 </section>
 
-<section id="reel" class="reel" aria-labelledby="h-reel">
-  <div class="wrap reel-grid">
-    <div class="rv">
-      <div class="tag"><b>02</b>Video</div>
-      <h2 class="mid" id="h-reel">Einblick in meine Arbeit</h2>
-      <p>Das Video dauert 78 Sekunden. Sie sehen darin Ausschnitte aus Kursen, ein Storyboard und den Aufbau eines Schulungsprogramms.</p>
+<section id="kurse" class="show" aria-labelledby="h-show">
+  <div class="wrap">
+    <div class="split rv">
+      <div><div class="tag"><b>02</b>Beispielkurse</div><h2 class="big" id="h-show">Drei Kurse zum Ausprobieren</h2></div>
+      <p class="intro">Sie können sich durch den ersten Teil jedes Kurses klicken, am Computer oder am Smartphone. So sehen Sie, wie Ihre Mitarbeitenden später lernen.</p>
     </div>
-    <div class="reel-box rv" style="--d:1">
-      <video playsinline preload="none" poster="media/kerstin-rafai-e-learning.jpg" data-reel aria-label="Video mit Ausschnitten aus Kursen von Kerstin Rafai">
-        <source src="media/kerstin-rafai-e-learning.mp4" type="video/mp4">
-      </video>
-      <button class="reel-play" type="button" data-reel-play style="background-image:url(media/kerstin-rafai-e-learning.jpg)" aria-label="Video abspielen"><span>Abspielen</span></button>
+    <div class="show-grid rv" data-show>
+      <ol class="show-list">
+        <li class="on"><a href="beispielkurse.html?kurs=feedback"><span class="show-n">01</span><span class="show-t"><b>Feedback, das ankommt</b><span class="show-d"><span>Für Führungskräfte. Sie üben an vier Situationen aus dem Alltag, führen ein Gespräch im Chat und schreiben einen eigenen Plan.</span></span></span><img class="show-m" src="kurse/feedback.jpg" alt="" loading="lazy" width="1200" height="750"><i>Kurs ausprobieren</i></a></li>
+        <li><a href="beispielkurse.html?kurs=ai-experience"><span class="show-n">02</span><span class="show-t"><b>AI Experience</b><span class="show-d"><span>Für Teams, die KI-Funktionen entwickeln. Der Kurs erzählt einen Fall in kurzen Filmen, und nach jeder Szene treffen Sie eine Entscheidung.</span></span></span><img class="show-m" src="kurse/ai-experience.jpg" alt="" loading="lazy" width="1200" height="750"><i>Kurs ausprobieren</i></a></li>
+        <li><a href="beispielkurse.html?kurs=workslop"><span class="show-n">03</span><span class="show-t"><b>Gut formuliert, nichts gesagt</b><span class="show-d"><span>Für Führungskräfte. In einer Arbeitswoche lernen Sie, leere KI-Texte zu erkennen und im Team anzusprechen.</span></span></span><img class="show-m" src="kurse/workslop.jpg" alt="" loading="lazy" width="1200" height="750"><i>Kurs ausprobieren</i></a></li>
+      </ol>
+      <div class="show-stage" aria-hidden="true" data-show-stage>
+        <div class="show-desk"><i class="show-bar"></i><div class="show-pics"><img src="kurse/feedback.jpg" alt="" loading="lazy" width="1200" height="750" class="on"><img src="kurse/ai-experience.jpg" alt="" loading="lazy" width="1200" height="750"><img src="kurse/workslop.jpg" alt="" loading="lazy" width="1200" height="750"></div></div>
+        <div class="show-phone"><img src="kurse/feedback-mobil.jpg" alt="" loading="lazy" width="520" height="920" class="on"><img src="kurse/ai-experience-mobil.jpg" alt="" loading="lazy" width="520" height="920"><img src="kurse/workslop-mobil.jpg" alt="" loading="lazy" width="520" height="920"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="angebot" class="light" aria-labelledby="h-angebot">
+<section id="reel" class="light film" aria-labelledby="h-reel">
   <div class="wrap">
     <div class="split rv">
-      <div><div class="tag"><b>03</b>Angebot</div><h2 class="big" id="h-angebot">Das biete ich an</h2></div>
+      <div><div class="tag"><b>03</b>Video</div><h2 class="big" id="h-reel">Einblick in meine Arbeit</h2></div>
+      <p class="intro">In 78 Sekunden sehen Sie Ausschnitte aus meinen Kursen, ein Storyboard und den Aufbau eines Schulungsprogramms.</p>
+    </div>
+    <div class="film-box rv">
+      <div class="reel-box">
+        <video playsinline preload="none" poster="media/kerstin-rafai-e-learning.jpg" data-reel aria-label="Video mit Ausschnitten aus Kursen von Kerstin Rafai">
+          <source src="media/kerstin-rafai-e-learning.mp4" type="video/mp4">
+        </video>
+        <button class="reel-play" type="button" data-reel-play style="background-image:url(media/kerstin-rafai-e-learning.jpg)" aria-label="Video abspielen"><span>Abspielen</span></button>
+      </div>
+      <ol class="film-marks" aria-label="Zu einer Stelle im Video springen">
+        <li><button type="button" data-reel-t="12.9"><span>0:13</span>Gestaltung der Kurse</button></li>
+        <li><button type="button" data-reel-t="29.5"><span>0:30</span>Übungen mit Folgen</button></li>
+        <li><button type="button" data-reel-t="45"><span>0:45</span>Szenen und 3D-Modelle</button></li>
+        <li><button type="button" data-reel-t="70.4"><span>1:10</span>Schulungsprogramm</button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="angebot" class="menu" aria-labelledby="h-angebot">
+  <div class="wrap">
+    <div class="split rv">
+      <div><div class="tag"><b>04</b>Angebot</div><h2 class="big" id="h-angebot">Das biete ich an</h2></div>
       <p class="intro">Sie können einen einzelnen Kurs beauftragen oder ein Programm, das mehrere Kurse mit Live-Terminen verbindet.</p>
     </div>
-    <div class="offers">
-      <article class="offer lead rv">
-        <div class="offer-pic"><img src="media/offer-elearning.jpg" alt="Kursseite mit einer Entscheidungsfrage: Was würdest du an Mias Stelle tun?" loading="lazy"></div>
-        <div class="offer-body">
-          <span class="offer-num">Mein Schwerpunkt</span>
-          <h3><span class="nb">E-Learnings</span></h3>
+    <div class="menu-list rv">
+      <details class="menu-row" name="angebot" open>
+        <summary><span class="menu-n">01</span><span class="menu-t"><b><span class="nb">E-Learnings</span></b><small>Mein Schwerpunkt</small></span><span class="menu-p">ab <span class="nb">1.500 Euro</span></span><span class="menu-x" aria-hidden="true"></span></summary>
+        <div class="menu-body">
           <ul><li>Ihre Mitarbeitenden bearbeiten Fälle, führen Gespräche im Chat und üben an einer Situation aus ihrem eigenen Alltag.</li><li>Kurze Kurse beginnen bei zehn Minuten. Auf Wunsch entwickle ich auch umfangreichere Kurse.</li><li>Der Kurs läuft in Ihrem Lernsystem, am Computer und auf dem Smartphone.</li></ul>
-          <p class="price">ab <span class="nb">1.500 Euro</span> <small>zuzüglich Umsatzsteuer</small></p>
-          <a class="more" href="beispielkurse.html">Beispielkurse ansehen</a>
+          <p class="menu-foot"><a class="more" href="beispielkurse.html">Beispielkurse ansehen</a><small>Preis zuzüglich Umsatzsteuer</small></p>
         </div>
-      </article>
-      <article class="offer rv">
-        <div class="offer-pic"><img src="media/offer-konzept.jpg" alt="Kursseite mit Teamfoto und den Lernzielen eines Trainings" loading="lazy"></div>
-        <div class="offer-body">
-          <span class="offer-num">Kurse und Live-Termine</span>
-          <h3>Schulungsprogramme</h3>
+      </details>
+      <details class="menu-row" name="angebot">
+        <summary><span class="menu-n">02</span><span class="menu-t"><b>Schulungs&shy;programme</b><small>Kurse und Live-Termine</small></span><span class="menu-p">Preis auf Anfrage</span><span class="menu-x" aria-hidden="true"></span></summary>
+        <div class="menu-body">
           <ul><li>Die Trainings finden online oder in Präsenz statt.</li><li>Zwischen den Terminen bearbeiten die Teilnehmenden kurze <span class="nb">E-Learnings</span>.</li><li>Aufgaben für den Arbeitsalltag helfen ihnen, das Gelernte anzuwenden.</li></ul>
-          <p class="price">Preis auf Anfrage</p>
-          <a class="more" href="angebot.html#schulungsprogramm">Aufbau ansehen</a>
+          <p class="menu-foot"><a class="more" href="angebot.html#schulungsprogramm">Aufbau ansehen</a></p>
         </div>
-      </article>
-      <article class="offer mini rv">
-        <div class="offer-pic"><video src="media/clip-comic-konflikt.mp4" poster="media/clip-comic-konflikt.jpg" muted loop playsinline preload="metadata" data-auto class="vleft" aria-label="Ausschnitt aus einem Erklärvideo im Comic-Stil: Tom und Selin streiten über die Urlaubsplanung, danach erscheinen die neun Stufen der Konflikteskalation"></video></div>
-        <div class="offer-body">
-          <span class="offer-num">Ergänzung zum Kurs</span>
-          <h3>Erklärvideos</h3>
-          <p class="offer-short">Zu einem Kurs kann ich auch kurze Videos produzieren, zum Beispiel für den Einstieg oder um ein Modell zu erklären.</p>
-          <p class="price">750 bis <span class="nb">2.000 Euro</span> <small>zuzüglich Umsatzsteuer</small></p>
-          <a class="more" href="beispielkurse.html#videos">Ausschnitte ansehen</a>
+      </details>
+      <details class="menu-row mini" name="angebot">
+        <summary><span class="menu-n">03</span><span class="menu-t"><b>Erklärvideos</b><small>Ergänzung zum Kurs</small></span><span class="menu-p">750 bis <span class="nb">2.000 Euro</span></span><span class="menu-x" aria-hidden="true"></span></summary>
+        <div class="menu-body">
+          <ul><li>Zu einem Kurs kann ich auch kurze Videos produzieren, zum Beispiel für den Einstieg oder um ein Modell zu erklären.</li></ul>
+          <p class="menu-foot"><a class="more" href="beispielkurse.html#videos">Ausschnitte ansehen</a><small>Preis zuzüglich Umsatzsteuer</small></p>
         </div>
-      </article>
+      </details>
     </div>
-    <article class="special rv">
-      <a class="special-pic" href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="media/fuehren-mit-ki-2026-11.jpg" alt="" loading="lazy" width="480" height="680"></a>
-      <div class="special-body">
-        <span class="special-tag">Fertiges Programm</span>
+    <article class="prog rv">
+      <a class="prog-pic" href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="media/fuehren-mit-ki-2026-11.jpg" alt="" loading="lazy" width="480" height="680"></a>
+      <div class="prog-body">
+        <span class="prog-tag">Fertiges Programm</span>
         <h3>Schulungsprogramm „Führen mit KI“</h3>
-        <p>Das Programm richtet sich an Führungskräfte und dauert rund zehn Monate. Es besteht aus sieben Live-Tagen und 23 kurzen <span class="nb">E-Learnings</span>. Die Teilnahme wird für jede Person dokumentiert. Diese Unterlagen können Sie für <span class="nb">Artikel 4</span> der <span class="nb">KI-Verordnung</span> verwenden.</p>
-      </div>
-      <div class="special-links">
-        <a class="btn" href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht (PDF)</a>
+        <p>Das Programm richtet sich an Führungskräfte. Die Teilnahme wird für jede Person dokumentiert. Diese Unterlagen können Sie für <span class="nb">Artikel 4</span> der <span class="nb">KI-Verordnung</span> verwenden.</p>
+        <ul class="prog-nums"><li><b data-count="7">7</b><span><span class="nb">Live-Tage</span></span></li><li><b data-count="23">23</b><span>kurze <span class="nb">E-Learnings</span></span></li><li><b data-count="10">10</b><span>Monate Laufzeit</span></li></ul>
+        <div class="cta"><a class="btn" href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht (PDF)</a><a class="more" href="angebot.html#schulungsprogramm">Aufbau ansehen</a></div>
       </div>
     </article>
     <ul class="facts rv"><li>Alle Preise sind Richtwerte. Den festen Preis nenne ich Ihnen nach dem Erstgespräch.</li><li>Wenn ich KI einsetze, kennzeichne ich das nach Artikel 50 der KI-Verordnung.</li><li>Auf Wunsch gestalte ich den Kurs in Ihrem Corporate Design.</li></ul>
@@ -193,6 +210,6 @@
 </div>
 <button class="kf-open" type="button" data-kf-open aria-label="Kurz gefragt öffnen"><img src="media/kerstin.jpg" alt=""></button>
 
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 </body>
 </html>

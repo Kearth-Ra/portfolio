@@ -227,7 +227,12 @@
     });
     box.querySelector('.kr-gate-back').addEventListener('click', function () {
       var b = document.querySelector('[data-back]');
-      close(); if (b) b.click();
+      if (!b) {
+        /* Kurse mit Seitenleiste haben keinen Zurück-Knopf: den Eintrag vor dem Ende der Kursprobe öffnen */
+        var e = Array.prototype.filter.call(document.querySelectorAll('[data-goto]'), function (x) { return x.textContent.indexOf('Ende der Kursprobe') > -1; })[0];
+        if (e) b = document.querySelector('[data-goto="' + (e.getAttribute('data-goto') - 1) + '"]');
+      }
+      dismissed = true; close(); if (b) b.click();
     });
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); dismissed = true; close(); return; }
