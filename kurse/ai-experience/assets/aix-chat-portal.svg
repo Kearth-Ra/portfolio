@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Archivo, Arial, Helvetica, sans-serif">
+<title>Chatfenster im Kundenportal von Kranich Versand: Mira fragt nach ihrer Rückerstattung, der Assistent antwortet, sie sei schon angewiesen.</title>
+<rect width="1200" height="760" fill="#EEF6F9"/>
+<rect x="60" y="40" width="1080" height="680" rx="22" fill="#FFFFFF" stroke="#CFE3EC" stroke-width="3"/>
+<path d="M60 62a22 22 0 0 1 22-22h1036a22 22 0 0 1 22 22v58H60z" fill="#002941"/>
+<circle cx="112" cy="80" r="20" fill="#B6DFED"/>
+<path d="M104 80l6 6 12-13" stroke="#002941" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="148" y="76" font-size="26" font-weight="700" fill="#FFFFFF">Kranich Versand · Kundenportal</text>
+<text x="148" y="104" font-size="20" fill="#B6DFED">Assistent · Beispiel, ausgedacht</text>
+<text x="1110" y="88" font-size="22" fill="#FFFFFF" text-anchor="end">Di, 9:14 Uhr</text>
+<rect x="560" y="150" width="540" height="130" rx="20" fill="#B6DFED"/>
+<text x="590" y="192" font-size="24" fill="#002941">Hallo, wann bekomme ich mein Geld</text>
+<text x="590" y="226" font-size="24" fill="#002941">für die Retoure zurück?</text>
+<text x="590" y="260" font-size="22" fill="#3D5768">Bestellung 48213 · Mira Kaya</text>
+<rect x="100" y="310" width="660" height="210" rx="20" fill="#EEF6F9" stroke="#CFE3EC" stroke-width="2"/>
+<text x="130" y="352" font-size="20" font-weight="700" fill="#3D5768">ASSISTENT</text>
+<text x="130" y="392" font-size="25" fill="#002941">Ihre Rückerstattung über 89,90 € ist</text>
+<text x="130" y="426" font-size="25" fill="#002941"><tspan font-weight="700">bereits angewiesen</tspan>, weil Ihre Retoure</text>
+<text x="130" y="460" font-size="25" fill="#002941">eingegangen ist. Das Geld ist in 2 bis 3</text>
+<text x="130" y="494" font-size="25" fill="#002941">Werktagen auf Ihrem Konto.</text>
+<text x="130" y="560" font-size="20" fill="#3D5768">KI kann Fehler machen.</text>
+<rect x="100" y="610" width="880" height="70" rx="35" fill="#FFFFFF" stroke="#CFE3EC" stroke-width="3"/>
+<text x="140" y="654" font-size="24" fill="#3D5768">Nachricht schreiben …</text>
+<circle cx="1050" cy="645" r="35" fill="#002941"/>
+<path d="M1036 645h26m-10-11 11 11-11 11" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

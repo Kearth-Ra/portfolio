@@ -35,6 +35,54 @@
   // Showreel
   var reel = $('[data-reel]'), rp = $('[data-reel-play]');
   if (reel && rp) rp.addEventListener('click', function () { rp.hidden = true; reel.controls = true; var p = reel.play(); if (p && p.catch) p.catch(function () {}); reel.focus(); });
+  $$('[data-reel-t]').forEach(function (b) { b.addEventListener('click', function () {
+    if (!reel) return;
+    rp.hidden = true; reel.controls = true;
+    var t = +b.dataset.reelT, go = function () { reel.currentTime = t; var p = reel.play(); if (p && p.catch) p.catch(function () {}); };
+    if (reel.readyState > 0) go(); else { reel.addEventListener('loadedmetadata', go, { once: true }); reel.load(); }
+  }); });
+
+  // Startseite: drei Kurse im Wechsel, die Vorschau folgt dem Zeiger
+  (function () {
+    var box = $('[data-show]'); if (!box) return;
+    var items = $$('.show-list li', box), stage = $('[data-show-stage]', box), sets = [$$('.show-pics img', box), $$('.show-phone img', box)];
+    var cur = 0, timer = null, stopped = false;
+    function go(i) {
+      if (i === cur) return;
+      sets.forEach(function (a) { a.forEach(function (x) { x.classList.remove('on', 'prev'); }); a[cur].classList.add('prev'); a[i].classList.add('on'); });
+      items[cur].classList.remove('on'); items[i].classList.add('on'); cur = i;
+    }
+    function stop() { stopped = true; clearInterval(timer); timer = null; box.classList.remove('auto'); }
+    items.forEach(function (li, i) {
+      var a = $('a', li);
+      a.addEventListener('mouseenter', function () { stop(); go(i); });
+      a.addEventListener('focus', function () { stop(); go(i); });
+    });
+    stage.addEventListener('click', function () { location.href = $('a', items[cur]).href; });
+    if (reduce) return;
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      stage.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 7).toFixed(2) + 'deg');
+      stage.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 5).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', function () { stage.style.removeProperty('--ry'); stage.style.removeProperty('--rx'); });
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      if (stopped) return;
+      if (es[0].isIntersecting && !timer) { box.classList.add('auto'); timer = setInterval(function () { go((cur + 1) % items.length); }, 5000); }
+      else if (!es[0].isIntersecting && timer) { clearInterval(timer); timer = null; box.classList.remove('auto'); }
+    }, { threshold: .45 }).observe(box);
+  })();
+
+  // Zahlen zählen einmal hoch
+  if (!reduce && 'IntersectionObserver' in window) $$('[data-count]').forEach(function (el) {
+    var n = +el.dataset.count; el.textContent = '0';
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      var t0 = null;
+      requestAnimationFrame(function f(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); });
+    }, { threshold: .6 }).observe(el);
+  });
 
   // Beispielkurse
   (function () {
@@ -52,6 +100,8 @@
   }
   $$('.case').forEach(function (c) { c.addEventListener('click', function () { pick(c, true); }); });
   $('[data-start]').addEventListener('click', function () { pick(cur, false); });
+  var want = (location.search.match(/[?&]kurs=([\w-]+)/) || [])[1], wc = want && $('.case[data-kurs="' + want + '"]');
+  if (wc) pick(wc, true);
   $$('[data-live]').forEach(function (a) { a.addEventListener('click', function (e) { var c = $('.case[data-kurs="' + a.dataset.live + '"]'); if (c) { e.preventDefault(); pick(c, true); } }); });
   $$('[data-dev]').forEach(function (b) { b.addEventListener('click', function () {
     $$('[data-dev]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
