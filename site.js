@@ -137,9 +137,9 @@
   // Assistent: Kurz gefragt
   var kf = $('[data-kf]'), kfo = $('[data-kf-open]');
   var REPLY = [
-    'Das kenne ich. In meinen Kursen treffen die Teilnehmenden deshalb selbst Entscheidungen und sehen, was daraus folgt. <a href="beispielkurse.html">Probieren Sie einen Beispielkurs aus</a>.',
+    'Das kenne ich. In Ihrem Kurs treffen Ihre Mitarbeitenden deshalb selbst Entscheidungen und sehen, was daraus folgt. <a href="beispielkurse.html">Probieren Sie einen Beispielkurs aus</a>.',
     'Dann übernehme ich so viel, wie Sie möchten, auf Wunsch auch das ganze Projekt. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.',
-    'Dafür habe ich das Programm „Führen mit KI“ entwickelt. <a href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht als PDF öffnen</a>.',
+    'Dafür gibt es das fertige Programm „Führen mit KI“ für Ihre Führungskräfte. <a href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht als PDF öffnen</a>.',
     'Das ist ein guter Anfang. Aus Ihren Folien und Unterlagen entwickle ich einen Kurs mit Fällen und Übungen. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.'
   ];
   function openKf() { kf.hidden = false; kfo.hidden = true; }

@@ -677,42 +677,6 @@ a.row-media:hover img { transform: scale(1.03); }
 @media (max-width: 480px) { .row-list li { grid-template-columns: 1fr; } }
 .facts li { line-height: 1.5; }
 
-/* Aufbau des Programms */
-.plan { margin: 0; padding-top: 22px; border-top: 1px solid var(--ink); }
-.plan figcaption { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 4px clamp(28px, 5vw, 80px); }
-.plan h3 { font-size: 24px; font-stretch: 106%; letter-spacing: -.01em; line-height: 1.2; }
-.plan p { color: var(--muted); font-size: 17px; }
-.pl-leg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
-.pl-leg li { display: flex; align-items: center; gap: 9px; }
-.pl { position: relative; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin: 26px 0 0; padding: 0; list-style: none; }
-.pl::before { content: ''; position: absolute; left: 0; right: 0; top: 165px; height: 2px; background: var(--ink); transform-origin: left; }
-.pl li { display: flex; flex-direction: column; align-items: flex-start; padding-right: 14px; font-size: 15px; line-height: 1.35; }
-.pl-dots { display: flex; flex-direction: column-reverse; gap: 7px; height: 150px; margin-bottom: 6px; }
-.pl-dots i, .pl-leg .k { flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--coral); }
-.pl-dots .frei, .pl-leg .frei { background: none; border: 2px solid var(--coral); }
-.pl-mark, .pl-leg .q { position: relative; flex: none; width: 20px; height: 20px; background: var(--ink); }
-.pl-mark.v, .pl-leg .q.v { background: var(--paper); border: 3px solid var(--ink); }
-.pl-mark.ohne { width: 2px; }
-.pl li b { margin: 14px 0 2px; font-size: 16px; }
-.pl-t { color: var(--muted); hyphens: auto; overflow-wrap: break-word; }
-.plan .pl::before { transform: scaleX(0); }
-.plan.in .pl::before { transform: none; transition: transform 1.8s var(--ease); }
-.plan .pl-dots i, .plan .pl-mark { opacity: 0; transform: translateY(-10px); }
-.plan.in .pl-dots i, .plan.in .pl-mark { opacity: 1; transform: none; transition: opacity .4s, transform .5s var(--ease); transition-delay: calc(var(--i) * 130ms + .25s); }
-@media (max-width: 900px) {
-  .plan figcaption { grid-template-columns: 1fr; gap: 8px; }
-  .pl { grid-template-columns: 1fr; }
-  .pl::before { left: 9px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: top; }
-  .plan .pl::before { transform: scaleY(0); }
-  .pl li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 16px; padding: 12px 0; align-items: start; }
-  .pl-mark { grid-column: 1; grid-row: 1 / 3; margin-top: 2px; }
-  .pl-mark.ohne { width: 10px; height: 10px; margin: 7px 0 0 5px; border-radius: 50%; }
-  .pl li b { grid-column: 2; grid-row: 1; margin: 0; }
-  .pl-t { grid-column: 2; grid-row: 2; }
-  .pl-dots { grid-column: 3; grid-row: 1 / 3; flex-direction: row; gap: 5px; height: auto; margin: 5px 0 0; }
-  .pl-dots i { width: 12px; height: 12px; }
-}
-
 /* Ablauf: Zeichnungen, die nacheinander entstehen */
 .steps { margin: 56px 0 0; padding: 0; list-style: none; }
 .light ol.steps { border-top: 1px solid var(--line); }
@@ -739,8 +703,7 @@ a.row-media:hover img { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   .reveal { animation: none; }
-  .rv .tag::before, .plan .pl::before { transform: none !important; transition: none !important; }
-  .plan .pl-dots i, .plan .pl-mark { opacity: 1; transform: none; transition: none !important; }
+  .rv .tag::before { transform: none !important; transition: none !important; }
   .steps svg path { stroke-dashoffset: 0; transition: none !important; }
   .try-lines .on.go, .try-res { transition: none; }
 }
