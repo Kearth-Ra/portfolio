@@ -211,7 +211,7 @@
 </head>
 <body>
 <div id="app"></div>
-<script src="course.js"></script>
+<script src="course.js?v=2"></script>
 <script src="player.js"></script>
 <script>kursPlayer(window.COURSE, {"standard":"1.2"});</script>
 <script>
@@ -221,7 +221,7 @@
   var css = '.kp-toc-fs,[data-fullscreen]{display:none!important}#kp-main:focus,#kp-main:focus-visible{outline:none!important;box-shadow:none!important}' +
     '.kr-gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(20,24,30,.72)}' +
     '.kr-gate-box{position:relative;max-width:520px;width:100%;background:#fff;color:#1d2228;border-radius:6px;padding:34px 32px 26px;font:16px/1.6 "Segoe UI",system-ui,sans-serif;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}' +
-    '.kr-gate-box small{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2f5fb3;margin-bottom:10px}' +
+    '.kr-gate-box small{display:block;font-size:13px;font-weight:600;color:#2f5fb3;margin-bottom:10px}' +
     '.kr-gate-box h2{margin:0 0 12px;padding-right:36px;font-size:28px;line-height:1.2;font-weight:700;color:#1d2228}' +
     '.kr-gate-box p{margin:0 0 22px;color:#4a525c}' +
     '.kr-gate-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#1d2228;font:inherit;font-size:24px;line-height:1;cursor:pointer}' +
@@ -246,12 +246,12 @@
     box.className = 'kr-gate';
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'kr-gate-t');
     box.innerHTML = '<div class="kr-gate-box"><button class="kr-gate-x" type="button" aria-label="Fenster schließen">✕</button>' +
-      '<small>Ende der Leseprobe</small>' +
-      '<h2 id="kr-gate-t">Weiter geht’s mit einem Gespräch.</h2>' +
-      '<p>Das waren die ersten fünf Folien. Stellen Sie mir Ihren Bedarf vor: Thema, Zielgruppe und Umfang. Den ganzen Kurs zeige ich Ihnen gern persönlich.</p>' +
+      '<small>Ende der Kursprobe</small>' +
+      '<h2 id="kr-gate-t">Möchten Sie den ganzen Kurs sehen?</h2>' +
+      '<p>Sie haben die ersten fünf Folien gesehen. Den vollständigen Kurs zeige ich Ihnen gern in einem Gespräch. Schreiben Sie mir dazu kurz, welches Thema Sie planen und wer lernen soll.</p>' +
       '<div class="kr-gate-row"><a class="kr-main" href="../../ueber-mich.html#kontakt" target="_top">Gespräch anfragen</a>' +
       '<a class="kr-sec" href="' + href + '" data-kr-mail>E-Mail schreiben</a></div>' +
-      '<div class="kr-gate-mail">Oder direkt an <b>' + MAIL + '</b><button class="kr-gate-copy" type="button">Kopieren</button><span class="kr-gate-ok" role="status" aria-live="polite"></span></div>' +
+      '<div class="kr-gate-mail">Sie können mir auch direkt schreiben: <b>' + MAIL + '</b><button class="kr-gate-copy" type="button">Kopieren</button><span class="kr-gate-ok" role="status" aria-live="polite"></span></div>' +
       '<button class="kr-gate-back" type="button">Zurück zu Folie 5</button></div>';
     document.body.appendChild(box);
     box.querySelector('.kr-gate-x').addEventListener('click', function () { dismissed = true; close(); });
