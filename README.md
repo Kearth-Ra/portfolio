@@ -1,4 +1,4 @@
-# Kerstin Rafai: E-Learning, Erklärvideos, Schulungsprogramme
+# Kerstin Rafai: E-Learnings und Schulungsprogramme
 
 Portfolio-Seite: https://kearth-ra.github.io/portfolio/
 
