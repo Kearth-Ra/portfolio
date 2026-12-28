@@ -103,6 +103,20 @@
   var want = (location.search.match(/[?&]kurs=([\w-]+)/) || [])[1], wc = want && $('.case[data-kurs="' + want + '"]');
   if (wc) pick(wc, true);
   $$('[data-live]').forEach(function (a) { a.addEventListener('click', function (e) { var c = $('.case[data-kurs="' + a.dataset.live + '"]'); if (c) { e.preventDefault(); pick(c, true); } }); });
+  // Vollbild: Leiste und Kurs füllen den ganzen Bildschirm
+  var fullB = $('[data-full]'), fsReq = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  if (fullB && fsReq) {
+    var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement; };
+    fullB.hidden = false;
+    fullB.addEventListener('click', function () {
+      if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      if (!poster.hidden) pick(cur, false);
+      var p = fsReq.call(stage); if (p && p.catch) p.catch(function () {});
+    });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+      document.addEventListener(ev, function () { var on = fsEl() === stage; fullB.textContent = on ? 'Vollbild beenden' : 'Vollbild'; fullB.setAttribute('aria-pressed', on); });
+    });
+  }
   $$('[data-dev]').forEach(function (b) { b.addEventListener('click', function () {
     $$('[data-dev]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     view.classList.toggle('phone', b.dataset.dev === 'phone');
