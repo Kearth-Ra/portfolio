@@ -236,6 +236,8 @@ function kursZeit(pages) {
     const plainWords = v => (typeof v === 'string' ? words(v) : 0);
     if (['markieren', 'kartenstapel', 'formular'].includes(b.type)) return plainWords(b.after);
     if (['bignumber', 'linkcard'].includes(b.type)) return plainWords(b.source);
+    // Ist der Film da, zeigt der Kurs den Sprechtext nicht (renderMedia()): dann zählt die Filmlänge, nicht noch der Text (28.12.2026)
+    if (b.type === 'media' && b.media && b.media.kind === 'video' && b.media.src) return -plainWords(b.media.transcript);
     return 0;
   };
   // Zeit je Baustein über das Lesen hinaus (Sekunden)
@@ -583,7 +585,7 @@ function kursPlayer(course, opts) {
     panoOhneBild: 'Das Rundumfoto fehlt. Hier stehen alle Punkte mit ihren Erklärungen.', panoLadefehler: 'Das Rundumfoto lässt sich nicht laden. Hier stehen alle Punkte mit ihren Erklärungen.',
     wischHinweis: 'Wische nach links oder rechts, oder nutze die Knöpfe.',
     erstVermuten: 'Erst vermuten', vermutungFeld: 'Dein Stichwort', vermutungAufdecken: 'Aufdecken', vermutungFehlt: 'Schreib erst ein Stichwort.', vermutungStimmt: 'stimmt', vermutungAntwort: 'Die Antwort ist', alleAufdecken: 'Alle aufdecken',
-    stapelHinweis: 'Zieh die oberste Karte in den richtigen Behälter. Ohne Maus: Karte anwählen und die Nummer des Behälters drücken.', stapelRichtig: 'Richtig: „{k}“ gehört zu „{c}“.', stapelFalsch: 'Nicht ganz: „{k}“ gehört nicht zu „{c}“. Die Karte kommt später noch einmal.', stapelIn: 'In „{c}“ legen', leerAuswahl: 'Wähl zuerst eine Antwort aus.', leerLuecke: 'Füll zuerst eine Lücke aus.', leerZahl: 'Gib zuerst eine Zahl ein.', leerZuordnen: 'Ordne zuerst mindestens einen Begriff zu.', einstiegstest: 'Einstiegstest', ptGut: 'Du kennst dich schon gut aus. Du kannst direkt zu „{t}“ springen oder trotzdem alles durcharbeiten.', ptGutGemacht: 'Gut gemacht.', ptKeinProblem: 'Kein Problem: Der folgende Abschnitt erklärt alles Schritt für Schritt.', teilRichtig: '({n} % richtig)', fbRichtig: 'Richtig!', fbFalsch: 'Leider nicht richtig.', punkteZeile: '{g} von {m} Punkten · Bestehensgrenze {p} %', kalibEine: 'einer Frage', kalibMehr: '{n} Fragen', seitenleiste: 'Seitenleiste', bildVergroessern: 'Bild vergrößern', fortschritt: 'Fortschritt', mlErledigt: 'erledigt', hotspotHilfe: 'Bild. Mit den Pfeiltasten das Fadenkreuz bewegen, mit der Eingabetaste die Stelle wählen.',
+    stapelHinweis: 'Zieh die oberste Karte in den richtigen Behälter. Ohne Maus: Karte anwählen und die Nummer des Behälters drücken.', stapelRichtig: 'Richtig: „{k}“ gehört zu „{c}“.', stapelFalsch: 'Nicht ganz: „{k}“ gehört nicht zu „{c}“. Die Karte kommt später noch einmal.', stapelRichtigLang: 'Richtig, das gehört zu „{c}“.', stapelFalschLang: 'Nicht ganz: Das gehört nicht zu „{c}“. Die Karte kommt später noch einmal.', stapelIn: 'In „{c}“ legen', leerAuswahl: 'Wähl zuerst eine Antwort aus.', leerLuecke: 'Füll zuerst eine Lücke aus.', leerZahl: 'Gib zuerst eine Zahl ein.', leerZuordnen: 'Ordne zuerst mindestens einen Begriff zu.', einstiegstest: 'Einstiegstest', ptGut: 'Du kennst dich schon gut aus. Du kannst direkt zu „{t}“ springen oder trotzdem alles durcharbeiten.', ptGutGemacht: 'Gut gemacht.', ptKeinProblem: 'Kein Problem: Der folgende Abschnitt erklärt alles Schritt für Schritt.', teilRichtig: '({n} % richtig)', fbRichtig: 'Richtig!', fbFalsch: 'Leider nicht richtig.', punkteZeile: '{g} von {m} Punkten · Bestehensgrenze {p} %', kalibEine: 'einer Frage', kalibMehr: '{n} Fragen', seitenleiste: 'Seitenleiste', bildVergroessern: 'Bild vergrößern', fortschritt: 'Fortschritt', mlErledigt: 'erledigt', hotspotHilfe: 'Bild. Mit den Pfeiltasten das Fadenkreuz bewegen, mit der Eingabetaste die Stelle wählen.',
     markRichtig: 'richtig', markFalsch: 'falsch', markLoesung: 'richtige Antwort', lueckeN: 'Lücke {n}', nachOben: 'nach oben', nachUnten: 'nach unten', antworten: 'Antworten', bitteWaehlen: 'Bitte wählen …', leerRest: '{n} Stellen sind noch offen. Noch einmal klicken prüft trotzdem.', leerRest1: 'Eine Stelle ist noch offen. Noch einmal klicken prüft trotzdem.', speichernFehlt: 'Dein Stand konnte gerade nicht gespeichert werden. Lass das Fenster offen und versuch es gleich noch einmal.', bildGross: 'Bild vergrößert', leerPins: 'Setz zuerst alle Nummern ins Bild.', leerAussagen: 'Beurteile zuerst jede Aussage.', stapelImBehaelter: '{n} Karten im Behälter', stapelRest: 'Noch {n} von {m} Karten', stapelFertig: 'Alle Karten sortiert.', stapelErgebnis: '{n} von {m} beim ersten Versuch richtig.', geoeffnet: '{n} von {z} geöffnet',
     warteFrage: 'Beantworte zuerst die Frage. Danach geht es weiter.',
     warteEntscheidung: 'Triff zuerst eine Entscheidung. Danach geht es weiter.',
@@ -1053,6 +1055,7 @@ function kursPlayer(course, opts) {
   if (!opts.renderer) {
     document.documentElement.classList.add('kp-nav-' + navPos); // auch kp-nav-oben (seit 11.10.2026 für den Einklapp-Knopf)
     if (set.kopf === 'geteilt') document.documentElement.classList.add('kp-kopf-geteilt');
+    if (set.rand === 'gleich' && set.layout === 'scroll' && !set.lessonScroll && !set.screen) document.documentElement.classList.add('kp-rand-gleich');
     // Briefing mit eigener Titelschrift (11.12.2026, UCV nach Draco: runde Schrift statt Oswald): Titel in der Kursschrift, nicht in Versalien
     if (theme.style === 'briefing' && theme.headingFont && !/Oswald/.test(theme.headingFont)) document.documentElement.classList.add('kp-bf-eigen'); // Folienkopf als geteilter Aufmacher (10.12.2026, Vorbild Wagmore)
     if (navShut) document.documentElement.classList.add('kp-nav-zu');
@@ -3451,10 +3454,12 @@ function kursPlayer(course, opts) {
     const mine = shown != null ? bxUnquote(((b.options || [])[shown] || {}).reply || ((b.options || [])[shown] || {}).text) : '';
     let device;
     if (look === 'handy') {
-      device = `<div class="kp-bx-phone" aria-label="${esc(T('hyNachricht'))}"><div class="kp-bx-phone-scr"><i class="kp-bx-notch" aria-hidden="true"></i>
-        <div class="kp-bx-phone-head">${bxFace(who, 'kp-bx-big')}<b>${esc((who && who.name) || '')}</b>${who && who.role ? `<small>${esc(who.role)}</small>` : ''}</div>
+      const uhr = (/\b(\d{1,2}[:.]\d{2})\b/.exec([th.clock, (pages[state.current] || {}).clock].filter(Boolean).join(' ')) || [, '9:41'])[1].replace('.', ':');
+      device = `<div class="kp-bx-phone" role="group" aria-label="${esc(T('hyNachricht'))}"><div class="kp-bx-phone-scr">
+        <div class="kp-bx-stat" aria-hidden="true"><b>${esc(uhr)}</b><i class="kp-bx-notch"></i><span><svg viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.4" width="3" height="6.6" rx="1"/><rect x="10" y="2.7" width="3" height="9.3" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.2 4.3a10.4 10.4 0 0 1 14.6 0M3.9 7.1a6.5 6.5 0 0 1 9.2 0"/><circle cx="8.5" cy="10.2" r=".7" fill="currentColor"/></svg><svg viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.2" y="2.2" width="16" height="7.6" rx="2" fill="currentColor"/><path d="M25 4v4c.9-.3 1.5-1.1 1.5-2S25.900 4.300 25 4z" fill="currentColor" fill-opacity=".5"/></svg></span></div>
+        <div class="kp-bx-phone-head"><svg viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 2 11l9 9"/></svg>${bxFace(who, 'kp-bx-big')}<div><b>${esc((who && who.name) || '')}</b>${who && who.role ? `<small>${esc(who.role)}</small>` : ''}</div></div>
         <div class="kp-bx-msgs">${bxLines(th.messages).map(t => `<p class="kp-bx-msg">${esc(t)}</p>`).join('')}${mine ? `<p class="kp-bx-msg kp-bx-me${chosen == null ? ' kp-bx-undo' : ''}">${esc(mine)}</p>` : ''}</div>
-        <div class="kp-bx-input" aria-hidden="true">${esc(T('textNachricht'))}</div></div></div>`;
+        <div class="kp-bx-feld" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7.500v9M7.500 12h9"/></svg><div class="kp-bx-input">${esc(T('textNachricht'))}</div></div><i class="kp-bx-home" aria-hidden="true"></i></div></div>`;
     } else {
       const chans = bxList(th.channels, ',');
       const posts = (th.posts || []).map(x => {
@@ -9525,8 +9530,9 @@ function kursPlayer(course, opts) {
     const top = open[0], it = items[top];
     const miss = st.miss || {}, first = items.filter((x, i) => st.place[i] != null && !miss[i]).length;
     const last = st.last;
-    const lastTxt = last ? (last.ok ? T('stapelRichtig').replace('{k}', items[last.i] ? ohneAnf(items[last.i].text) : '').replace('{c}', catAt(last.c) || '') + (items[last.i] && items[last.i].why ? ' ' + items[last.i].why : '')
-      : T('stapelFalsch').replace('{k}', items[last.i] ? ohneAnf(items[last.i].text) : '').replace('{c}', catAt(last.c) || '')) : '';
+    const lang = last && items[last.i] && String(items[last.i].text || '').length > 60; // lange Karten nicht wiederholen, sonst steht der ganze Text doppelt da
+    const lastTxt = last ? (last.ok ? T(lang ? 'stapelRichtigLang' : 'stapelRichtig').replace('{k}', items[last.i] ? ohneAnf(items[last.i].text) : '').replace('{c}', catAt(last.c) || '') + (items[last.i] && items[last.i].why ? ' ' + items[last.i].why : '')
+      : T(lang ? 'stapelFalschLang' : 'stapelFalsch').replace('{k}', items[last.i] ? ohneAnf(items[last.i].text) : '').replace('{c}', catAt(last.c) || '')) : '';
     // Wischen geht nur mit genau zwei Behältern: links der erste, rechts der zweite (dieselben Knöpfe wie die Nummern)
     const swipe = b.swipe !== false && cats.length === 2 && it ? swipeAttrs(`[data-sort-to="0"][data-item="${top}"]`, `[data-sort-to="1"][data-item="${top}"]`, catAt(0), catAt(1)) : '';
     const card = it ? `<div class="kp-stk-pile" style="--rest:${Math.min(3, open.length - 1)}">
@@ -12944,6 +12950,7 @@ function kursPlayer(course, opts) {
   const BAND_TUN = ['predict', 'hotspots', 'kurzfrage', 'pyramide', 'compare', 'sortcats', 'matrix', 'triage', 'timeline', 'flipcards', 'process', 'branch',
     'selfcheck', 'glossquiz', 'layers', 'aufdecken', 'markieren', 'findtext', 'promptbuild', 'checklist', 'dial', 'reflection', 'actionplan', 'levers', 'venn', 'accordion', 'tabs', 'ueberdich'];
   function bandOf(b) {
+    if (['in', 'tun'].includes((b.design || {}).bandfarbe) && b.type !== 'hero') return b.design.bandfarbe; // von Hand gewählt, damit zwei Nachbarn nicht dieselbe Fläche tragen (28.12.2026)
     if (b.type === 'hero' || ((b.design || {}).width === 'full' && ['image', 'media', 'video'].includes(b.type))) return ''; // Titelbereich und randlose Bilder bringen ihre eigene Fläche mit
     if ((b.type === 'anim' && b.layout === 'auftakt') || (b.type === 'takeaways' && b.look === 'abschluss')) return 'auf';
     // Fragen und Abschlusscheck der Lektionen zum Scrollen haben keine eigene helle Karte: dort bleiben sie auf dem hellen Band (außer Fragen als Karten)
@@ -13779,6 +13786,8 @@ addEventListener('load',h);addEventListener('DOMContentLoaded',function(){h();if
     if (set.tour === true && !opts.preview && !opts.renderer && !tourSeen() && !reducedMotion()) { const tm = setTimeout(startTour, 1100); mediaTimers.push(tm); }
     // Lernbuch-Karte auf der ersten Seite, einmal je Browser; die Bedienhilfe wartet dann, bis sie geschlossen ist (startTour() merkt sich tourAfterLbw)
     // Steht auf der ersten Seite eine Aufgabe, würde die Karte sie verdecken: dann erst auf der nächsten Seite ohne Aufgabe
+    // In der zweiten Hälfte des Kurses kommt sie nicht mehr: „Alles klar, los geht’s“ auf der Bestätigung passt nicht (28.12.2026)
+    if (lbwWait && state.current > Math.max(1, Math.floor((pages.length - 1) / 2))) lbwWait = false;
     if ((state.current === 0 || lbwWait) && set.lernbuchIntro !== false && !opts.renderer && !opts.review && !opts.showAll && opts.lbwAuto !== false && hasLernbuch() && !lbwSeen()) {
       if ((pages[state.current].blocks || []).some(isTaskHere)) { if (state.current === 0) lbwWait = true; }
       else { lbwWait = false; const tm = setTimeout(lernbuchWelcome, 700); mediaTimers.push(tm); }
@@ -14310,6 +14319,8 @@ addEventListener('load',h);addEventListener('DOMContentLoaded',function(){h();if
     // Nur das Ende der eigenen Animation zählt, die Kinder melden ihres früher
     const end = e => { if (e.target !== sec) return; sec.classList.remove('kp-reveal-in', 'kp-rv-seite', 'kp-rv-klick', 'kp-rv-zoom'); sec.removeEventListener('animationend', end); };
     sec.addEventListener('animationend', end);
+    // Farbige Abschnitte bewegen nur ihren Inhalt, ihr eigenes animationend kommt also nie
+    if (/\bkp-bg-/.test(sec.className)) setTimeout(() => end({ target: sec }), 1600);
   }
   // Knopf „Weiter unten geht es weiter“: zeigt auf den ersten neuen Abschnitt unter dem Fenster, verschwindet, sobald er ins Bild rollt
   function newBelow(sec) {
