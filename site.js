@@ -8,7 +8,7 @@
   if (OLD[location.hash] && !document.getElementById(location.hash.slice(1))) { location.replace(OLD[location.hash]); return; }
 
   // Kopfleiste bekommt beim Scrollen einen Grund, Foto bewegt sich leicht
-  var top = $('[data-top]'), pic = $('[data-parallax]');
+  var top = $('[data-top]');
   var mb = $('[data-menu]'), ml = $('[data-menu-label]');
   function menu(open) { top.classList.toggle('open', open); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); ml.textContent = open ? 'Schließen' : 'Menü'; }
   mb.addEventListener('click', function () { menu(!top.classList.contains('open')); });
@@ -18,21 +18,9 @@
   function onScroll() {
     var y = window.scrollY;
     top.classList.toggle('solid', y > 40 || document.body.classList.contains('sub'));
-    if (pic && !reduce && y < 1200) pic.style.setProperty('--py', (-y * 0.06) + 'px');
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // Überschriften in Wörter teilen, damit sie nacheinander aufsteigen; nur reiner Text
-  $$('.split h1, .split h2, .try-intro h2, .band h2, #h-about, #h-kontakt').forEach(function (h) {
-    if (h.children.length) return;
-    var words = h.textContent.trim().split(/[ \n]+/); h.textContent = '';
-    words.forEach(function (t, i) {
-      var o = document.createElement('span'), n = document.createElement('span');
-      o.className = 'w'; n.textContent = t; n.style.setProperty('--n', i); o.appendChild(n);
-      if (i) h.appendChild(document.createTextNode(' ')); h.appendChild(o);
-    });
-    if (!h.closest('.rv') || h.classList.contains('rv')) h.classList.add('rv', 'w-h');
-  });
   $$('.row-list, .try-opts').forEach(function (l) { $$('li, button', l).forEach(function (x, i) { x.style.setProperty('--n', i); }); });
 
   // Einblenden und kurze Clips nur im sichtbaren Bereich
@@ -56,7 +44,7 @@
     if (reel.readyState > 0) go(); else { reel.addEventListener('loadedmetadata', go, { once: true }); reel.load(); }
   }); });
 
-  // Startseite: Kurse im Wechsel, die Vorschau folgt dem Zeiger
+  // Startseite: Kurse im Wechsel, die Vorschau blendet mit
   (function () {
     var box = $('[data-show]'); if (!box) return;
     var items = $$('.show-list li', box), stage = $('[data-show-stage]', box), sets = [$$('.show-pics img', box), $$('.show-phone img', box)];
@@ -74,12 +62,6 @@
     });
     stage.addEventListener('click', function () { location.href = $('a', items[cur]).href; });
     if (reduce) return;
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 7).toFixed(2) + 'deg');
-      stage.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 5).toFixed(2) + 'deg');
-    });
-    stage.addEventListener('pointerleave', function () { stage.style.removeProperty('--ry'); stage.style.removeProperty('--rx'); });
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) {
       if (stopped) return;

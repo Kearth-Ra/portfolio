@@ -1,5 +1,5 @@
 @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo-latin.woff2) format('woff2'); }
-:root { --navy: #002941; --soft: #B6DFED; --paper: #EEF6F9; --muted: #3D5768; --line: #CFE3EC; --coral: #FD6E6E; }
+:root { --navy: #002941; --soft: #B6DFED; --paper: #FFFFFF; --muted: #3D5768; --line: #CFE3EC; --coral: #FD6E6E; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--navy); font: 400 18px/1.65 "Archivo", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: var(--navy); text-underline-offset: 3px; text-decoration-color: var(--coral); }
