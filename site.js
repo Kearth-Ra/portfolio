@@ -94,14 +94,23 @@
     var box = $('[data-wandel]'); if (!box) return;
     var opts = $$('[data-try-opts] button', box), res = $('[data-try-res]', box), why = $('[data-try-why]', box), kurs = $('.kurs', box), timer, von;
     function zeige(folie) {
-      clearTimeout(von); box.classList.toggle('zeigt-folie', folie); kurs.inert = folie;
+      clearTimeout(von); box.classList.remove('auto', 'klickt', 'drueckt'); box.classList.toggle('zeigt-folie', folie); kurs.inert = folie;
       $$('[data-zeige]', box).forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.zeige === 'folie') === folie); });
     }
     $$('[data-zeige]', box).forEach(function (b) { b.addEventListener('click', function () { zeige(b.dataset.zeige === 'folie'); }); });
-    if (!reduce && 'IntersectionObserver' in window) {
-      zeige(true);
-      var sicht = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sicht.disconnect(); if ($('[data-zeige=folie]', box).getAttribute('aria-pressed') === 'true') von = setTimeout(function () { zeige(false); }, 2200); } }, { threshold: .4 });
-      sicht.observe($('.wandel-bild', box));
+    if ('IntersectionObserver' in window) {
+      // Startet erst, wenn die Übung gut zu sehen ist. Der Zeiger klickt dann einmal auf „Als Übung“
+      zeige(true); box.classList.add('auto');
+      var bild = $('.wandel-bild', box), teil = Math.min(.7, innerHeight * .55 / bild.offsetHeight);
+      var sicht = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        sicht.disconnect(); if (!box.classList.contains('zeigt-folie')) return;
+        von = setTimeout(function () {
+          box.classList.add('klickt');
+          von = setTimeout(function () { box.classList.add('drueckt'); von = setTimeout(function () { zeige(false); }, 180); }, reduce ? 0 : 1000);
+        }, 1500);
+      }, { threshold: teil });
+      sicht.observe(bild);
     }
     var OUT = [
       ['Dominant? Ich habe nur meine Punkte vorgetragen. Sie hätte ja etwas sagen können.', '„Dominant“ ist ein Urteil, und Jonas verteidigt sich sofort. Beschreiben Sie ihm besser, was Sie gesehen haben.'],
@@ -131,17 +140,6 @@
     var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); lauf(); } }, { threshold: .55 }); o.observe($('[data-bau]', box));
   })();
 
-  // Startseite: Ausgangslage wählen
-  (function () {
-    var box = $('[data-lagen]'); if (!box) return;
-    var tabs = $$('[role=tab]', box), pans = $$('[role=tabpanel]', box);
-    function wahl(i, fokus) { tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; pans[k].classList.toggle('an', k === i); }); if (fokus) tabs[i].focus(); }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { wahl(i); });
-      t.addEventListener('keydown', function (e) { var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); wahl((i + d + tabs.length) % tabs.length, true); } });
-    });
-    wahl(0);
-  })();
 
   // Assistent: Kurz gefragt
   var kf = $('[data-kf]'), kfo = $('[data-kf-open]');
