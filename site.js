@@ -44,32 +44,6 @@
     dlg.addEventListener('close', function () { fv.pause(); });
   }
 
-  // Startseite: Kurse im Wechsel, die Vorschau blendet mit
-  (function () {
-    var box = $('[data-show]'); if (!box) return;
-    var items = $$('.show-list li', box), stage = $('[data-show-stage]', box), sets = [$$('.show-pics img', box), $$('.show-phone img', box)];
-    var cur = 0, timer = null, stopped = false;
-    function go(i) {
-      if (i === cur) return;
-      sets.forEach(function (a) { a.forEach(function (x) { x.classList.remove('on', 'prev'); }); a[cur].classList.add('prev'); a[i].classList.add('on'); });
-      items[cur].classList.remove('on'); items[i].classList.add('on'); cur = i;
-    }
-    function stop() { stopped = true; clearInterval(timer); timer = null; box.classList.remove('auto'); }
-    items.forEach(function (li, i) {
-      var a = $('a', li);
-      a.addEventListener('mouseenter', function () { stop(); go(i); });
-      a.addEventListener('focus', function () { stop(); go(i); });
-    });
-    stage.addEventListener('click', function () { location.href = $('a', items[cur]).href; });
-    if (reduce) return;
-    if (!('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (es) {
-      if (stopped) return;
-      if (es[0].isIntersecting && !timer) { box.classList.add('auto'); timer = setInterval(function () { go((cur + 1) % items.length); }, 5000); }
-      else if (!es[0].isIntersecting && timer) { clearInterval(timer); timer = null; box.classList.remove('auto'); }
-    }, { threshold: .45 }).observe(box);
-  })();
-
   // Zahlen zählen einmal hoch
   if (!reduce && 'IntersectionObserver' in window) $$('[data-count]').forEach(function (el) {
     var n = +el.dataset.count; el.textContent = '0';
