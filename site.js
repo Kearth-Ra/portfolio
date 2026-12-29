@@ -2,6 +2,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) document.documentElement.classList.add('fx');
   // Frühere Sprungadressen der einen langen Seite (…/#kurse) führen auf die eigene Seite der Rubrik
   var OLD = { '#angebot': 'angebot.html', '#kurse': 'beispielkurse.html', '#unterstuetzung': 'unterstuetzung.html', '#videos': 'beispielkurse.html#videos', '#ueber-mich': 'ueber-mich.html', '#ablauf': 'unterstuetzung.html#ablauf', '#kontakt': 'ueber-mich.html#kontakt' };
   if (OLD[location.hash] && !document.getElementById(location.hash.slice(1))) { location.replace(OLD[location.hash]); return; }
@@ -20,6 +21,19 @@
     if (pic && !reduce && y < 1200) pic.style.setProperty('--py', (-y * 0.06) + 'px');
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Überschriften in Wörter teilen, damit sie nacheinander aufsteigen; nur reiner Text
+  $$('.split h1, .split h2, .try-intro h2, .band h2, #h-about, #h-kontakt').forEach(function (h) {
+    if (h.children.length) return;
+    var words = h.textContent.trim().split(/[ \n]+/); h.textContent = '';
+    words.forEach(function (t, i) {
+      var o = document.createElement('span'), n = document.createElement('span');
+      o.className = 'w'; n.textContent = t; n.style.setProperty('--n', i); o.appendChild(n);
+      if (i) h.appendChild(document.createTextNode(' ')); h.appendChild(o);
+    });
+    if (!h.closest('.rv') || h.classList.contains('rv')) h.classList.add('rv', 'w-h');
+  });
+  $$('.row-list, .try-opts').forEach(function (l) { $$('li, button', l).forEach(function (x, i) { x.style.setProperty('--n', i); }); });
 
   // Einblenden und kurze Clips nur im sichtbaren Bereich
   var clips = $$('video[data-auto]');
@@ -89,13 +103,26 @@
   var stage = $('[data-stage]'), frame = $('[data-frame]'), poster = $('[data-poster]'), view = $('[data-view]');
   if (!stage) return;
   var cur = $('.case[aria-pressed="true"]');
+  var posterT;
+  function wait(k, titel) {
+    poster.style.backgroundImage = 'url(kurse/' + k + '.jpg?v=3)';
+    $('b', poster).textContent = titel; $('p', poster).textContent = 'Der Kurs wird geladen.';
+    poster.hidden = false; poster.classList.remove('away', 'load'); void poster.offsetWidth; poster.classList.add('load');
+    clearTimeout(posterT); posterT = setTimeout(ready, 8000);
+  }
+  function ready() {
+    if (!frame.getAttribute('src')) return;
+    clearTimeout(posterT); poster.classList.add('away');
+    posterT = setTimeout(function () { poster.hidden = true; }, reduce ? 0 : 450);
+  }
+  frame.addEventListener('load', ready);
   function pick(card, scroll) {
     cur = card;
     $$('.case').forEach(function (c) { c.setAttribute('aria-pressed', c === card); });
     var k = card.dataset.kurs;
     $('[data-stage-title]').textContent = card.dataset.titel;
     $('[data-stage-new]').href = 'kurse/' + k + '/index.html';
-    poster.hidden = true; frame.src = 'kurse/' + k + '/index.html'; frame.title = 'Kursvorschau: ' + card.dataset.titel; frame.removeAttribute('tabindex');
+    wait(k, card.dataset.titel); frame.src = 'kurse/' + k + '/index.html'; frame.title = 'Kursvorschau: ' + card.dataset.titel; frame.removeAttribute('tabindex');
     if (scroll) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
   $$('.case').forEach(function (c) { c.addEventListener('click', function () { pick(c, true); }); });
@@ -110,7 +137,7 @@
     fullB.hidden = false;
     fullB.addEventListener('click', function () {
       if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
-      if (!poster.hidden) pick(cur, false);
+      if (!frame.getAttribute('src')) pick(cur, false);
       var p = fsReq.call(stage); if (p && p.catch) p.catch(function () {});
     });
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
@@ -143,8 +170,8 @@
     btns.forEach(function (b, i) { b.addEventListener('click', function () {
       cur = i; btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       lines(); on.classList.remove('go'); void on.getBoundingClientRect(); on.classList.add('go');
-      clearTimeout(timer); res.classList.add('wait');
-      timer = setTimeout(function () { res.innerHTML = '<div class="try-msg"><b>Jonas</b><p>' + OUT[i][0] + '</p></div><p class="why">' + OUT[i][1] + '</p>'; res.classList.remove('wait'); }, reduce ? 0 : 550);
+      clearTimeout(timer); res.innerHTML = '<div class="try-msg"><b>Jonas</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
+      timer = setTimeout(function () { res.innerHTML = '<div class="try-msg"><b>Jonas</b><p>' + OUT[i][0] + '</p></div><p class="why">' + OUT[i][1] + '</p>'; }, reduce ? 0 : 1100);
     }); });
   })();
 
