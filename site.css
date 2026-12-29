@@ -947,10 +947,9 @@ h1, h2, h3, .brand, .menu-t b, .hfacts b, .case b, .poster b { font-weight: 600 
 .hero-row { align-items: stretch; }
 .hero-row > div { align-self: center; padding-bottom: clamp(48px, 5.5vw, 84px); }
 .portrait { aspect-ratio: auto; overflow: visible; display: grid; align-items: end; justify-items: center; }
-.portrait::before { content: ''; position: absolute; top: 15%; bottom: -1px; left: 0; right: min(-1 * var(--side), (var(--maxw) - 100vw) / 2 - var(--side)); background: var(--blue); }
 .portrait img { position: relative; display: block; width: auto; max-width: 100%; height: clamp(400px, 38vw, 570px); object-fit: contain; object-position: 50% 100%; }
 .hfacts { margin-top: 0; }
-@media (max-width: 760px) { .hero-row { gap: 0; } .hero-row > div { padding-bottom: 36px; } .portrait::before { left: calc(-1 * var(--side)); } .portrait img { height: min(105vw, 460px); } }
+@media (max-width: 760px) { .hero-row { gap: 0; } .hero-row > div { padding-bottom: 36px; } }
 
 /* Video: kleines Bild beim Angebot, groß erst nach dem Klick */
 .menu-side { display: grid; gap: 18px; justify-items: end; }
@@ -1092,26 +1091,16 @@ h1, h2, h3, .brand, .menu-t b, .hfacts b, .case b, .poster b { font-weight: 600 
 @media (max-width: 700px) { .menu-t small { display: block; margin: 2px 0 0; } }
 @media (max-width: 600px) { .stage-bar { flex-wrap: wrap; gap: 8px 16px; } .stage-title { flex: 1 0 100%; } }
 
-/* Einstieg: Wand aus eigenen Kursen, davor eine Fläche in Koralle und das freigestellte Foto */
-.portrait::before { display: none; }
-.wand { position: absolute; top: 15%; bottom: -1px; left: 0; right: min(-1 * var(--side), (var(--maxw) - 100vw) / 2 - var(--side)); overflow: hidden; background: var(--blue); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 12px; }
-.wand i { margin: -14% 0; background: url(media/wand-1.webp) 0 0 / 100% auto repeat-y; }
-.wand i:nth-child(2) { background-image: url(media/wand-2.webp); background-position-y: -70px; }
-.wand i:nth-child(3) { background-image: url(media/wand-3.webp); background-position-y: -20px; }
-.figur { position: relative; }
-.farbe { position: absolute; left: 15%; top: 4%; width: 78%; aspect-ratio: 1 / 1.02; background: var(--coral); }
-@media (prefers-reduced-motion: no-preference) {
-  .farbe { animation: steigt .9s .35s var(--ease) both; }
-  @keyframes steigt { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
-  @supports (animation-timeline: scroll()) {
-    .wand i { animation: wand linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
-    .wand i:nth-child(2) { animation-name: wand-ab; }
-    @keyframes wand { to { transform: translateY(-34px); } }
-    @keyframes wand-ab { to { transform: translateY(34px); } }
-  }
-}
-@media (max-width: 900px) { .wand { left: calc(-1 * var(--side)); } }
-@media (min-width: 761px) and (max-width: 900px) { .wand { left: 0; } }
+/* Einstieg auf Weiß, rechts das Porträt bis an den Rand */
+.top { background: var(--night); }
+.hero { --oben: clamp(112px, 10.5vw, 152px); background: var(--paper); color: var(--ink); }
+.hero .kicker, .hero .intro { color: var(--muted); }
+.hero .btn.line { border-color: var(--ink); color: var(--ink); }
+.hero .btn.line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.hero :focus-visible { outline-color: var(--ink); }
+.portrait { min-height: clamp(400px, 38vw, 570px); }
+.portrait img { position: absolute; top: calc(73px - var(--oben)); left: 0; width: calc(100% + max(var(--side), (100vw - var(--maxw)) / 2 + var(--side))); max-width: none; height: calc(100% + var(--oben) - 73px); object-fit: cover; object-position: 54% 100%; }
+@media (max-width: 760px) { .portrait { min-height: 0; margin: 0 calc(-1 * var(--side)); } .portrait img { position: static; width: 100%; height: auto; aspect-ratio: 1 / 1; } }
 
 /* Fertiges Programm: schmale Zeile unter dem Angebot */
 .prog { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px clamp(20px, 2.4vw, 36px); align-items: center; margin-top: clamp(32px, 3.4vw, 52px); padding: 18px clamp(18px, 2vw, 28px); background: var(--paper); color: var(--ink); }
