@@ -20,12 +20,12 @@
   var clips = $$('video[data-auto]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
-    $$('tbody tr').forEach(function (el) { io.observe(el); });
+    $$('tbody tr, .klein').forEach(function (el) { io.observe(el); });
     if (!reduce) {
       var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .35 });
       clips.forEach(function (v) { vo.observe(v); });
     } else clips.forEach(function (v) { v.controls = true; });
-  } else { $$('tbody tr').forEach(function (el) { el.classList.add('in'); }); }
+  } else { $$('tbody tr, .klein').forEach(function (el) { el.classList.add('in'); }); }
 
   // Video öffnet sich groß über der Seite; ohne Skript führt der Link zur Datei
   var film = $('[data-film]'), dlg = $('[data-film-dlg]');
@@ -89,7 +89,7 @@
   }); });
   })();
 
-  // Startseite: Die Folie wird zum Kurs, danach läuft die Übung aus „Feedback, das ankommt“
+  // Startseite: Die Folie wird zur Übung, danach läuft die Übung aus „Feedback, das ankommt“
   (function () {
     var box = $('[data-wandel]'); if (!box) return;
     var opts = $$('[data-try-opts] button', box), res = $('[data-try-res]', box), why = $('[data-try-why]', box), kurs = $('.kurs', box), timer, von;
@@ -98,7 +98,11 @@
       $$('[data-zeige]', box).forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.zeige === 'folie') === folie); });
     }
     $$('[data-zeige]', box).forEach(function (b) { b.addEventListener('click', function () { zeige(b.dataset.zeige === 'folie'); }); });
-    if (!reduce) { zeige(true); von = setTimeout(function () { zeige(false); }, 2400); }
+    if (!reduce && 'IntersectionObserver' in window) {
+      zeige(true);
+      var sicht = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sicht.disconnect(); if ($('[data-zeige=folie]', box).getAttribute('aria-pressed') === 'true') von = setTimeout(function () { zeige(false); }, 2200); } }, { threshold: .4 });
+      sicht.observe($('.wandel-bild', box));
+    }
     var OUT = [
       ['Dominant? Ich habe nur meine Punkte vorgetragen. Sie hätte ja etwas sagen können.', '„Dominant“ ist ein Urteil, und Jonas verteidigt sich sofort. Beschreiben Sie ihm besser, was Sie gesehen haben.'],
       ['Oh. Das war mir gar nicht klar. Ich wollte nur schnell meinen Punkt loswerden.', 'Sie haben beschrieben, was passiert ist, und Jonas denkt darüber nach. Jetzt können Sie mit ihm besprechen, wie er auf Lisa zugeht.'],
@@ -159,6 +163,8 @@
   });
   $('[data-kf-reply]', kf).addEventListener('click', function (e) { if (e.target.closest('a')) { kf.hidden = true; kfo.hidden = false; } });
   if ('IntersectionObserver' in window && $('.ruf')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-away', es[0].isIntersecting); }, { threshold: .15 }).observe($('.ruf'));
+  // Neben dem großen Foto im Einstieg braucht es das kleine nicht
+  if ('IntersectionObserver' in window && $('.start > img')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-hero', es[0].isIntersecting); }, { threshold: .2 }).observe($('.start > img'));
   var seen = false; try { seen = sessionStorage.getItem('kr-kf') === '1'; } catch (e) {}
   if (!seen) setTimeout(function () { if (kf.hidden) openKf(); try { sessionStorage.setItem('kr-kf', '1'); } catch (e) {} }, 9000);
 
