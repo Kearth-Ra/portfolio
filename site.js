@@ -34,15 +34,15 @@
     } else clips.forEach(function (v) { v.controls = true; });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
-  // Showreel
-  var reel = $('[data-reel]'), rp = $('[data-reel-play]');
-  if (reel && rp) rp.addEventListener('click', function () { rp.hidden = true; reel.controls = true; var p = reel.play(); if (p && p.catch) p.catch(function () {}); reel.focus(); });
-  $$('[data-reel-t]').forEach(function (b) { b.addEventListener('click', function () {
-    if (!reel) return;
-    rp.hidden = true; reel.controls = true;
-    var t = +b.dataset.reelT, go = function () { reel.currentTime = t; var p = reel.play(); if (p && p.catch) p.catch(function () {}); };
-    if (reel.readyState > 0) go(); else { reel.addEventListener('loadedmetadata', go, { once: true }); reel.load(); }
-  }); });
+  // Video öffnet sich groß über der Seite; ohne Skript führt der Link zur Datei
+  var film = $('[data-film]'), dlg = $('[data-film-dlg]');
+  if (film && dlg && dlg.showModal) {
+    var fv = $('video', dlg);
+    film.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); var p = fv.play(); if (p && p.catch) p.catch(function () {}); });
+    $('[data-film-x]', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { fv.pause(); });
+  }
 
   // Startseite: Kurse im Wechsel, die Vorschau blendet mit
   (function () {
