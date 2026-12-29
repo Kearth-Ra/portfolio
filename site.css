@@ -21,7 +21,7 @@
 :root {
   --night: #002941; --night2: #00334F; --night3: #0B3D5A;
   --paper: #EEF6F9; --ink: #002941; --muted: #3D5768; --line: #CFE3EC;
-  --blue: #B6DFED; --blue-ink: #002941; --sand: #D7EBF3; --coral: #5F8FA6;
+  --blue: #B6DFED; --blue-ink: #002941; --sand: #D7EBF3; --coral: #FD6E6E;
   --on-night: #F3F9FB; --on-night-2: rgba(243,249,251,.78); --line-night: rgba(182,223,237,.2);
   --r: 0; --maxw: 1320px; --side: clamp(18px, 4.5vw, 64px);
   --ease: cubic-bezier(.2,.7,.2,1);
@@ -948,8 +948,8 @@ footer { padding: clamp(44px, 5vw, 72px) 0 32px; font-size: 16px; }
 @media (max-width: 480px) { .foot > div:not(.foot-note) { order: 1; grid-column: 1 / -1; } .foot-note { order: 2; } }
 @media (prefers-reduced-motion: reduce) { .show-stage::before, .menu-row::before, .foot a { transition: none !important; } }
 
-/* ---------- Schlichte Fassung: ruhige Flächen, kleinere Schriftgrade, die rote Farbe nur im Logo ---------- */
-:root { --night2: #06304A; --night3: #0A3650; --paper: #F5F8FA; --sand: #E8EFF3; --line: #D3DEE5; --muted: #465D6C; --blue: #BFD5E0; --line-night: rgba(191,213,224,.22); }
+/* ---------- Schlichte Fassung: ruhige Flächen, kleinere Schriftgrade, Weiß, Dunkelblau, Hellblau und Koralle für Hervorhebungen ---------- */
+:root { --night2: #00334F; --night3: #0B3D5A; --paper: #FFFFFF; --sand: #E3F2F8; --line: #CFE3EC; --muted: #3D5768; --blue: #B6DFED; --line-night: rgba(182,223,237,.24); }
 section { padding: clamp(64px, 7.5vw, 112px) 0; }
 .hero { padding-top: clamp(112px, 10.5vw, 152px); padding-bottom: 0; }
 .show { overflow-x: clip; }
@@ -995,7 +995,7 @@ h1, h2, h3, .brand, .menu-t b, .show-list b, .prog-nums b, .hfacts b, .case b, .
 .show-n { padding-top: .35em; }
 
 /* Angebot */
-.menu { background: var(--night2); }
+.menu { background: var(--blue); color: var(--ink); --on-night: var(--ink); --on-night-2: var(--ink); --line-night: rgba(0,41,65,.28); }
 .menu-t b { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.15; }
 .menu-row.mini .menu-t b { font-size: clamp(20px, 1.7vw, 25px); }
 .menu-row summary { padding: clamp(18px, 1.8vw, 26px) 0; }
@@ -1031,7 +1031,7 @@ h1, h2, h3, .brand, .menu-t b, .show-list b, .prog-nums b, .hfacts b, .case b, .
 .steps[data-progress]::before { height: 1px; }
 
 /* Kontakt: heller Abschluss vor der Fußzeile */
-.band, .contact { background: var(--sand); padding: clamp(56px, 6vw, 92px) 0; }
+.band, .contact { background: var(--blue); padding: clamp(56px, 6vw, 92px) 0; }
 .band p { font-size: 18px; }
 
 /* Übung: Nachricht steht sofort da, die Tippanzeige erscheint nur vor der Antwort */
@@ -1048,3 +1048,27 @@ h1, h2, h3, .brand, .menu-t b, .show-list b, .prog-nums b, .hfacts b, .case b, .
 @media (prefers-reduced-motion: reduce) { .hero h1 .ln > span, .reveal, .show-pics img.on, .show-phone img.on { animation: none; } .rv { transform: none; } }
 @media (min-width: 701px) { .about-facts .has-art { grid-template-columns: 190px 1fr; } }
 @media (max-width: 700px) { .about-facts .has-art { grid-template-columns: 1fr; } }
+
+/* Koralle nur, wo etwas hervorgehoben ist: wichtigster Knopf, Auswahl, Links */
+.hero .cta .btn:first-child, .light .poster .btn { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+.film .reel-play span { background: var(--coral); }
+.more, .band-mail { background-size: 100% 2px; }
+.more:hover, .band-mail:hover { background-size: 100% 3px; }
+.mail { text-decoration-thickness: 2px; }
+.show-list li::after, .menu-row::before, .steps[data-progress]::before { height: 2px; }
+.try-lines .on { stroke-width: 3; }
+.try-opts button[aria-pressed="true"] { border-color: var(--ink); background: var(--sand); box-shadow: inset 3px 0 0 var(--coral); }
+.kicker { color: var(--blue); }
+
+/* Angebot auf Hellblau */
+.menu .tag b, .menu-n { color: var(--ink); }
+.menu-row summary:hover .menu-t b { color: var(--ink); }
+.menu .more:hover, .menu .prog .more:hover { color: var(--ink); }
+.menu :focus-visible { outline-color: var(--ink); }
+.price-note { color: var(--ink); }
+.row-doc { background: var(--blue); border-color: var(--blue); }
+.partner .special-tag { color: var(--blue); }
+
+/* Zahlen im Einstieg: hellblaues Band über die ganze Breite */
+.hero .hfacts { background: var(--blue); border-top: 0; box-shadow: 0 0 0 100vmax var(--blue); clip-path: inset(0 -100vmax -1px); --line-night: rgba(0,41,65,.28); }
+.hero .hfacts b, .hero .hfacts span { color: var(--ink); }
