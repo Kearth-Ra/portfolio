@@ -82,7 +82,7 @@
     if (scroll) stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
   $$('.case').forEach(function (c) { c.addEventListener('click', function () { pick(c, true); }); });
-  $('[data-start]').addEventListener('click', function () { pick(cur, false); });
+  $('[data-start]').addEventListener('click', function () { pick(cur, true); });
   var want = (location.search.match(/[?&]kurs=([\w-]+)/) || [])[1], wc = want && $('.case[data-kurs="' + want + '"]');
   if (wc) pick(wc, true);
   $$('[data-live]').forEach(function (a) { a.addEventListener('click', function (e) { var c = $('.case[data-kurs="' + a.dataset.live + '"]'); if (c) { e.preventDefault(); pick(c, true); } }); });
@@ -155,6 +155,8 @@
     else { var po = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { prog.classList.add('go'); po.disconnect(); } }, { threshold: .4 }); po.observe(prog); }
   }
   if ('IntersectionObserver' in window && $('#kontakt')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-away', es[0].isIntersecting); }, { threshold: .15 }).observe($('#kontakt'));
+  // Neben dem großen Foto im Einstieg braucht es das kleine nicht
+  if ('IntersectionObserver' in window && $('.hero .portrait')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-hero', es[0].isIntersecting); }, { threshold: .2 }).observe($('.hero .portrait'));
   var seen = false; try { seen = sessionStorage.getItem('kr-kf') === '1'; } catch (e) {}
   if (!seen) setTimeout(function () { if (kf.hidden) openKf(); try { sessionStorage.setItem('kr-kf', '1'); } catch (e) {} }, 9000);
 
