@@ -986,3 +986,78 @@ footer { position: relative; }
 .row > *, .me > div { min-width: 0; }
 .me > div { overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 360px) { .row { grid-template-columns: minmax(0, 1fr); } .row-body h2 { font-size: 27px; hyphens: auto; } }
+
+/* ---------- Helle Fassung: hell als Grundton, dunkel nur die Bühne für die Beispielkurse und die Fußzeile ---------- */
+html { background: var(--paper); scrollbar-color: #7FA3B5 var(--sand); }
+html::-webkit-scrollbar { background: var(--sand); }
+html::-webkit-scrollbar-thumb { background: #7FA3B5; border-color: var(--sand); }
+html::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+body { background: var(--night); }
+
+/* auf hellen Flächen kehren sich Schrift und Linien um */
+.top, .hero, .menu { --on-night: var(--ink); --on-night-2: #2B4A5E; --line-night: rgba(0,41,65,.2); }
+
+.top { color: var(--ink); }
+.brand .logo { color: var(--ink); }
+.brand:hover .logo { background: rgba(0,41,65,.07); }
+.top.solid, .sub .top { background: rgba(255,255,255,.95); border-bottom-color: var(--line); }
+.top .btn { background-color: var(--ink); border-color: var(--ink); color: #fff; --fill: var(--night3); }
+.top .btn:hover { border-color: var(--night3); color: #fff; }
+.top :focus-visible { outline-color: var(--ink); }
+@media (max-width: 900px) { .top.open, .top.open.solid, .top.open .nav { background: #fff; border-bottom-color: var(--line); } .top.open .nav a { border-bottom-color: var(--line); } }
+
+.hero.light { background: var(--blue); }
+.hero .kicker { color: var(--ink); font-weight: 600; }
+.hero .intro { color: var(--ink); }
+.light.hero .btn.line { background-color: transparent; border-color: var(--ink); color: var(--ink); --fill: rgba(255,255,255,.55); }
+.light.hero .cta .btn:first-child { --fill: var(--ink); }
+.light.hero .cta .btn:first-child:hover { border-color: var(--ink); color: #fff; }
+
+.show { --sec: var(--night); }
+.menu { --sec: var(--paper); }
+.film { --sec: var(--sand); }
+.light.film { background: var(--sand); }
+/* Reihenfolge der Stufen: links, rechts, links, rechts */
+.menu::before { transform: none !important; }
+.film::before { transform: scaleX(-1); }
+.film::after { display: none; }
+.menu::after { content: ''; position: absolute; left: var(--s1); bottom: calc(100% + var(--sh) / 2 - 1px); width: calc(var(--sh) / 2); height: calc(var(--sh) / 2); background: var(--coral); pointer-events: none; transform-origin: 0 100%; }
+@supports (animation-timeline: view()) { .fx .menu::after { animation: quadrat linear both; animation-timeline: view(); animation-range: cover 24% cover 38%; } }
+
+.menu-n { color: var(--muted); }
+.menu-row summary:hover .menu-t b { color: inherit; }
+.menu .more:hover { color: var(--ink); }
+.menu .prog { background: var(--blue); }
+.prog-tag, .prog p, .prog-nums span { color: var(--ink); }
+.prog-nums li + li { border-left-color: rgba(0,41,65,.25); }
+.prog-pic { box-shadow: 0 30px 50px -26px rgba(0,41,65,.6); }
+.price-note { margin: 24px 0 0; font-size: 16px; color: var(--muted); }
+
+.row-doc { background: var(--blue); border-color: var(--blue); }
+.partner { background: var(--blue); color: var(--ink); --on-night: var(--ink); --on-night-2: var(--ink); }
+.special-tag { color: var(--ink); }
+.light .partner .btn { background-color: var(--ink); border-color: var(--ink); color: #fff; }
+.partner-art img { filter: brightness(0); opacity: .8; }
+.partner-art i { border-color: rgba(0,41,65,.55); }
+.faq-h { margin: clamp(48px, 6vw, 88px) 0 0; font-size: clamp(24px, 2.4vw, 34px); font-stretch: 108%; letter-spacing: -.02em; }
+.faq-h + .faq { margin-top: 20px; }
+
+/* Vorschau: Bild bleibt sichtbar, der Start steht in einem weißen Feld */
+.poster { place-items: end; padding: 0; text-align: left; background-position: 50% 0; }
+.poster::before { background: linear-gradient(to top, rgba(0,41,65,.28), transparent 60%); }
+.light .poster { color: var(--ink); }
+.poster div { width: min(440px, 88%); padding: 26px 28px 28px; background: #fff; }
+.poster p { color: var(--muted); }
+.light .poster .btn { background-color: var(--coral); border-color: var(--coral); color: var(--ink); --fill: var(--ink); }
+.light .poster .btn:hover { border-color: var(--ink); color: #fff; }
+.poster::after { z-index: 1; }
+
+/* Abstand auch zwischen zwei hellen Abschnitten mit verschiedener Farbe */
+#ausprobieren, .light.film { padding-top: clamp(72px, 8vw, 124px); }
+.try-res { min-height: 150px; }
+@media (max-width: 600px) { .try-res { min-height: 180px; } }
+@media (max-width: 700px) {
+  .poster { background-size: 100% auto; background-color: #fff; place-items: start stretch; }
+  .poster::before { display: none; }
+  .poster div { width: 100%; max-width: none; margin-top: 62.5vw; }
+}
