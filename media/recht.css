@@ -5,11 +5,11 @@ body { margin: 0; background: var(--paper); color: var(--navy); font: 400 18px/1
 a { color: var(--navy); text-underline-offset: 3px; text-decoration-color: var(--coral); }
 :focus, :focus-visible { outline: none; }
 :is(a, button):focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-footer :is(a, button):focus-visible { outline-color: #F3F9FB; }
+.top :is(a, button):focus-visible, footer :is(a, button):focus-visible { outline-color: #F3F9FB; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 clamp(18px, 4.5vw, 48px); }
-.top { background: #fff; color: var(--navy); border-bottom: 1px solid var(--line); }
+.top { background: var(--navy); color: #F3F9FB; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; max-width: 1320px; }
-.top a { color: var(--navy); text-decoration: none; }
+.top a { color: #F3F9FB; text-decoration: none; }
 .brand { font-weight: 700; font-stretch: 112%; font-size: 19px; }
 .brand span { color: var(--coral); }
 .back { display: inline-block; padding: 8px 0; font-size: 16px; font-weight: 600; }
@@ -27,4 +27,4 @@ footer a { display: inline-block; padding: 4px 0; color: #F3F9FB; font-weight: 6
 .logo { position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; border: 2px solid currentColor; font-weight: 800; font-stretch: 125%; font-size: 17px; letter-spacing: -.03em; line-height: 1; }
 .logo::after { content: ''; position: absolute; right: -6px; bottom: -6px; width: 10px; height: 10px; background: #FD6E6E; }
 .brand:hover .logo { background: rgba(182,223,237,.12); }
-.brand .logo { color: var(--navy); }
+.brand .logo { color: #F3F9FB; }
