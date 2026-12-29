@@ -5,7 +5,7 @@
   document.documentElement.classList.add('js');
   if (!reduce && 'IntersectionObserver' in window) document.documentElement.classList.add('fx');
   // Frühere Sprungadressen der einen langen Seite (…/#kurse) führen auf die eigene Seite der Rubrik
-  var OLD = { '#angebot': 'leistungen.html', '#kurse': 'beispielkurse.html', '#unterstuetzung': 'leistungen.html#unterstuetzung', '#videos': 'beispielkurse.html#videos', '#ueber-mich': 'ueber-mich.html', '#ablauf': 'leistungen.html#ablauf', '#kontakt': 'kontakt.html' };
+  var OLD = { '#angebot': 'leistungen.html', '#kurse': 'beispielkurse.html', '#unterstuetzung': 'leistungen.html#unterstuetzung', '#videos': 'beispielkurse.html#videos', '#ueber-mich': 'ueber-mich.html', '#ablauf': 'index.html#ablauf', '#kontakt': 'kontakt.html' };
   if (OLD[location.hash] && !document.getElementById(location.hash.slice(1))) { location.replace(OLD[location.hash]); return; }
 
   // Menü auf kleinen Bildschirmen
@@ -112,6 +112,19 @@
         var r = res.getBoundingClientRect(); if (r.top < 80) res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       }, reduce ? 0 : 900);
     }); });
+  })();
+
+  // Startseite: Der Kurs entsteht Ebene für Ebene, sobald der Abschnitt zu sehen ist
+  (function () {
+    var box = $('[data-ablauf]'); if (!box) return;
+    var li = $$('li', box), neu = $('[data-nochmal]', box), uhr;
+    function stand(n) { box.dataset.stand = n; li.forEach(function (l, i) { l.classList.toggle('war', i < n - 1); l.classList.toggle('ist', i === n - 1); }); }
+    function lauf() { clearTimeout(uhr); var n = 0; stand(0); (function weiter() { uhr = setTimeout(function () { stand(++n); if (n < 5) weiter(); }, n ? 1500 : 350); })(); }
+    li.forEach(function (l, i) { $('button', l).addEventListener('click', function () { clearTimeout(uhr); stand(i + 1); }); });
+    stand(5);
+    if (reduce || !('IntersectionObserver' in window)) return;
+    stand(0); neu.hidden = false; neu.addEventListener('click', lauf);
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); lauf(); } }, { threshold: .55 }); o.observe($('[data-bau]', box));
   })();
 
   // Startseite: Ausgangslage wählen
