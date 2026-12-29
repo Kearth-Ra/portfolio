@@ -44,16 +44,6 @@
     dlg.addEventListener('close', function () { fv.pause(); });
   }
 
-  // Zahlen zählen einmal hoch
-  if (!reduce && 'IntersectionObserver' in window) $$('[data-count]').forEach(function (el) {
-    var n = +el.dataset.count; el.textContent = '0';
-    new IntersectionObserver(function (es, o) {
-      if (!es[0].isIntersecting) return; o.disconnect();
-      var t0 = null;
-      requestAnimationFrame(function f(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); });
-    }, { threshold: .6 }).observe(el);
-  });
-
   // Beispielkurse
   (function () {
   var stage = $('[data-stage]'), frame = $('[data-frame]'), poster = $('[data-poster]'), view = $('[data-view]');
