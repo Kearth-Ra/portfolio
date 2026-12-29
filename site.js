@@ -2,12 +2,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
   if (!reduce && 'IntersectionObserver' in window) document.documentElement.classList.add('fx');
   // Frühere Sprungadressen der einen langen Seite (…/#kurse) führen auf die eigene Seite der Rubrik
-  var OLD = { '#angebot': 'angebot.html', '#kurse': 'beispielkurse.html', '#unterstuetzung': 'unterstuetzung.html', '#videos': 'beispielkurse.html#videos', '#ueber-mich': 'ueber-mich.html', '#ablauf': 'unterstuetzung.html#ablauf', '#kontakt': 'ueber-mich.html#kontakt' };
+  var OLD = { '#angebot': 'leistungen.html', '#kurse': 'beispielkurse.html', '#unterstuetzung': 'leistungen.html#unterstuetzung', '#videos': 'beispielkurse.html#videos', '#ueber-mich': 'ueber-mich.html', '#ablauf': 'leistungen.html#ablauf', '#kontakt': 'kontakt.html' };
   if (OLD[location.hash] && !document.getElementById(location.hash.slice(1))) { location.replace(OLD[location.hash]); return; }
 
-  // Kopfleiste bekommt beim Scrollen einen Grund, Foto bewegt sich leicht
+  // Menü auf kleinen Bildschirmen
   var top = $('[data-top]');
   var mb = $('[data-menu]'), ml = $('[data-menu-label]');
   function menu(open) { top.classList.toggle('open', open); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); ml.textContent = open ? 'Schließen' : 'Menü'; }
@@ -15,24 +16,16 @@
   $$('#hauptnav a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && top.classList.contains('open')) { menu(false); mb.focus(); } });
   window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) menu(false); });
-  function onScroll() {
-    var y = window.scrollY;
-    top.classList.toggle('solid', y > 40 || document.body.classList.contains('sub'));
-  }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  $$('.row-list, .try-opts').forEach(function (l) { $$('li, button', l).forEach(function (x, i) { x.style.setProperty('--n', i); }); });
-
   // Einblenden und kurze Clips nur im sichtbaren Bereich
   var clips = $$('video[data-auto]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
-    $$('.rv').forEach(function (el) { io.observe(el); });
+    $$('tbody tr').forEach(function (el) { io.observe(el); });
     if (!reduce) {
       var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .35 });
       clips.forEach(function (v) { vo.observe(v); });
     } else clips.forEach(function (v) { v.controls = true; });
-  } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
+  } else { $$('tbody tr').forEach(function (el) { el.classList.add('in'); }); }
 
   // Video öffnet sich groß über der Seite; ohne Skript führt der Link zur Datei
   var film = $('[data-film]'), dlg = $('[data-film-dlg]');
@@ -96,38 +89,51 @@
   }); });
   })();
 
-  // Kleine Übung auf der Startseite, Szene aus dem Kurs „Feedback, das ankommt“
+  // Startseite: Die Folie wird zum Kurs, danach läuft die Übung aus „Feedback, das ankommt“
   (function () {
-    var box = $('[data-try]'); if (!box) return;
-    var opts = $('[data-try-opts]', box), res = $('[data-try-res]', box), btns = $$('button', opts);
-    var svg = $('svg', opts), base = $('.base', svg), on = $('.on', svg), cur = -1, timer;
-    var OUT = [
-      ['Dominant? Ich hab nur meine Punkte gemacht. Sie hätte ja was sagen können.', '„Dominant“ ist ein Urteil, und Jonas verteidigt sich sofort. Besser ist es, ihm zu beschreiben, was Sie gesehen haben.'],
-      ['Oh. Das war mir gar nicht klar. Ich wollte nur schnell meinen Punkt loswerden.', 'Sie haben beschrieben, was passiert ist, und Jonas denkt darüber nach. Jetzt können Sie mit ihm besprechen, wie er auf Lisa zugeht.'],
-      ['Okay, dann bin ich beruhigt.', 'Damit ist das Thema vom Tisch, und in der nächsten Besprechung passiert es wieder.']
-    ];
-    function y(i) { return btns[i].offsetTop + btns[i].offsetHeight / 2; }
-    function lines() {
-      base.setAttribute('d', 'M9 0V' + y(btns.length - 1) + btns.map(function (b, i) { return 'M9 ' + y(i) + 'H36'; }).join(''));
-      if (cur > -1) on.setAttribute('d', 'M9 0V' + y(cur) + 'H36');
+    var box = $('[data-wandel]'); if (!box) return;
+    var opts = $$('[data-try-opts] button', box), res = $('[data-try-res]', box), why = $('[data-try-why]', box), kurs = $('.kurs', box), timer, von;
+    function zeige(folie) {
+      clearTimeout(von); box.classList.toggle('zeigt-folie', folie); kurs.inert = folie;
+      $$('[data-zeige]', box).forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.zeige === 'folie') === folie); });
     }
-    lines(); window.addEventListener('resize', lines);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lines);
-    btns.forEach(function (b, i) { b.addEventListener('click', function () {
-      cur = i; btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      lines(); on.classList.remove('go'); void on.getBoundingClientRect(); on.classList.add('go');
-      clearTimeout(timer); res.innerHTML = '<div class="try-msg"><b>Jonas</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>';
-      timer = setTimeout(function () { res.innerHTML = '<div class="try-msg"><b>Jonas</b><p>' + OUT[i][0] + '</p></div><p class="why">' + OUT[i][1] + '</p>'; }, reduce ? 0 : 1100);
+    $$('[data-zeige]', box).forEach(function (b) { b.addEventListener('click', function () { zeige(b.dataset.zeige === 'folie'); }); });
+    if (!reduce) { zeige(true); von = setTimeout(function () { zeige(false); }, 2400); }
+    var OUT = [
+      ['Dominant? Ich habe nur meine Punkte vorgetragen. Sie hätte ja etwas sagen können.', '„Dominant“ ist ein Urteil, und Jonas verteidigt sich sofort. Beschreiben Sie ihm besser, was Sie gesehen haben.'],
+      ['Oh. Das war mir gar nicht klar. Ich wollte nur schnell meinen Punkt loswerden.', 'Sie haben beschrieben, was passiert ist, und Jonas denkt darüber nach. Jetzt können Sie mit ihm besprechen, wie er auf Lisa zugeht.'],
+      ['Gut, dann bin ich beruhigt.', 'Damit ist das Thema vom Tisch, und in der nächsten Besprechung passiert es wieder.']
+    ];
+    opts.forEach(function (b, i) { b.addEventListener('click', function () {
+      opts.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      clearTimeout(timer); res.innerHTML = '<b>Jonas</b><div class="punkte" aria-hidden="true"><i></i><i></i><i></i></div>'; why.textContent = '';
+      timer = setTimeout(function () {
+        res.innerHTML = '<b>Jonas</b><p>' + OUT[i][0] + '</p>'; why.textContent = OUT[i][1];
+        var r = res.getBoundingClientRect(); if (r.top < 80) res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }, reduce ? 0 : 900);
     }); });
+  })();
+
+  // Startseite: Ausgangslage wählen
+  (function () {
+    var box = $('[data-lagen]'); if (!box) return;
+    var tabs = $$('[role=tab]', box), pans = $$('[role=tabpanel]', box);
+    function wahl(i, fokus) { tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; pans[k].classList.toggle('an', k === i); }); if (fokus) tabs[i].focus(); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { wahl(i); });
+      t.addEventListener('keydown', function (e) { var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); wahl((i + d + tabs.length) % tabs.length, true); } });
+    });
+    wahl(0);
   })();
 
   // Assistent: Kurz gefragt
   var kf = $('[data-kf]'), kfo = $('[data-kf-open]');
+  if (kf) (function () {
   var REPLY = [
     'Das kenne ich. In Ihrem Kurs treffen Ihre Mitarbeitenden deshalb selbst Entscheidungen und sehen, was daraus folgt. <a href="beispielkurse.html">Probieren Sie einen Beispielkurs aus</a>.',
-    'Dann übernehme ich so viel, wie Sie möchten, auf Wunsch auch das ganze Projekt. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.',
+    'Dann übernehme ich so viel, wie Sie möchten, auf Wunsch auch das ganze Projekt. <a href="leistungen.html#unterstuetzung">So unterstütze ich Sie</a>.',
     'Dafür gibt es das fertige Programm „Führen mit KI“ für Ihre Führungskräfte. <a href="media/fuehren-mit-ki-programmuebersicht.pdf" target="_blank" rel="noopener">Programmübersicht als PDF öffnen</a>.',
-    'Das ist ein guter Anfang. Aus Ihren Folien und Unterlagen entwickle ich einen Kurs mit Fällen und Übungen. <a href="unterstuetzung.html">So unterstütze ich Sie</a>.'
+    'Das ist ein guter Anfang. Aus Ihren Folien und Unterlagen entwickle ich einen Kurs mit Fällen und Übungen. <a href="leistungen.html#unterstuetzung">So unterstütze ich Sie</a>.'
   ];
   function openKf() { kf.hidden = false; kfo.hidden = true; }
   function closeKf() { kf.hidden = true; kfo.hidden = false; kfo.focus(); }
@@ -139,16 +145,11 @@
     var rp = $('[data-kf-reply]', kf); rp.innerHTML = REPLY[+b.dataset.kf]; rp.hidden = false; $('[data-kf-opts]', kf).hidden = true; rp.focus();
   });
   $('[data-kf-reply]', kf).addEventListener('click', function (e) { if (e.target.closest('a')) { kf.hidden = true; kfo.hidden = false; } });
-  var prog = $('[data-progress]');
-  if (prog) {
-    if (reduce || !('IntersectionObserver' in window)) prog.classList.add('go');
-    else { var po = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { prog.classList.add('go'); po.disconnect(); } }, { threshold: .4 }); po.observe(prog); }
-  }
-  if ('IntersectionObserver' in window && $('#kontakt')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-away', es[0].isIntersecting); }, { threshold: .15 }).observe($('#kontakt'));
-  // Neben dem großen Foto im Einstieg braucht es das kleine nicht
-  if ('IntersectionObserver' in window && $('.hero .portrait')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-hero', es[0].isIntersecting); }, { threshold: .2 }).observe($('.hero .portrait'));
+  if ('IntersectionObserver' in window && $('.ruf')) new IntersectionObserver(function (es) { document.body.classList.toggle('kf-away', es[0].isIntersecting); }, { threshold: .15 }).observe($('.ruf'));
   var seen = false; try { seen = sessionStorage.getItem('kr-kf') === '1'; } catch (e) {}
   if (!seen) setTimeout(function () { if (kf.hidden) openKf(); try { sessionStorage.setItem('kr-kf', '1'); } catch (e) {} }, 9000);
+
+  })();
 
   // Anfrage als Mail
   var form = $('[data-ask]');
